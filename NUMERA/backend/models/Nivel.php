@@ -69,6 +69,14 @@ class Nivel
         );
     }
 
+    public function consultarPublicosPorCurso(int $idCurso): array
+{
+    return $this->ejecutar(
+        "CALL SP_NivelesCursoPublico(?)",
+        [$idCurso]
+    );
+}
+
     public function modificar(
         int $idNivel,
         int $idInstructor,

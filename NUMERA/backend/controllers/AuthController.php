@@ -101,7 +101,7 @@ class AuthController extends Controller
             ], 400);
         }
 
-        if ($fecha !== null) {
+        if ($fecha !== null && $fecha !== '') {
             $fechaObjeto = DateTime::createFromFormat('!Y-m-d', $fecha);
 
             if (!$fechaObjeto || $fechaObjeto->format('Y-m-d') !== $fecha) {
@@ -110,6 +110,8 @@ class AuthController extends Controller
                     'mensaje' => 'La fecha de nacimiento no es válida.'
                 ], 400);
             }
+        } else {
+            $fecha = null;
         }
 
         $hash = password_hash($contrasena, PASSWORD_DEFAULT);
@@ -233,6 +235,217 @@ class AuthController extends Controller
         $this->responder([
             'exito' => true,
             'usuario' => $usuario
+        ]);
+    }
+
+    public function actualizarPerfil(): void
+    {
+        $idUsuario = (int) ($_SESSION['usuario']['id_usuario'] ?? 0);
+
+        if ($idUsuario <= 0) {
+            $this->responder([
+                'exito' => false,
+                'mensaje' => 'No hay una sesión activa.'
+            ], 401);
+        }
+
+        $datos = Request::json();
+
+        $nombre = trim($datos['nombre_completo'] ?? '');
+        $nombreUsuario = trim($datos['nombre_usuario'] ?? '');
+        $genero = $datos['genero'] ?? 'prefiero_no_especificarlo';
+        $fecha = $datos['fecha_nacimiento'] ?? null;
+
+        if ($nombre === '' || $nombreUsuario === '') {
+            $this->responder([
+                'exito' => false,
+                'mensaje' => 'El nombre y el nombre de usuario son obligatorios.'
+            ], 400);
+        }
+
+        if (strlen($nombre) > 120 || strlen($nombreUsuario) < 3 || strlen($nombreUsuario) > 40) {
+            $this->responder([
+                'exito' => false,
+                'mensaje' => 'Revisa la longitud del nombre y del nombre de usuario.'
+            ], 400);
+        }
+
+        if (!preg_match('/^[\p{L}\p{N}_.-]+$/u', $nombreUsuario)) {
+            $this->responder([
+                'exito' => false,
+                'mensaje' => 'El nombre de usuario contiene caracteres no permitidos.'
+            ], 400);
+        }
+
+        $generos = [
+            'femenino',
+            'masculino',
+            'otro',
+            'prefiero_no_especificarlo'
+        ];
+
+        if (!in_array($genero, $generos, true)) {
+            $this->responder([
+                'exito' => false,
+                'mensaje' => 'El género seleccionado no es válido.'
+            ], 400);
+        }
+
+        if ($fecha === '') {
+            $fecha = null;
+        }
+
+        if ($fecha !== null) {
+            $fechaObjeto = DateTime::createFromFormat('!Y-m-d', $fecha);
+
+            if (!$fechaObjeto || $fechaObjeto->format('Y-m-d') !== $fecha) {
+                $this->responder([
+                    'exito' => false,
+                    'mensaje' => 'La fecha de nacimiento no es válida.'
+                ], 400);
+            }
+        }
+
+        try {
+            $resultado = $this->usuario->actualizarPerfil(
+                $idUsuario,
+                $nombre,
+                $nombreUsuario,
+                $genero,
+                $fecha
+            );
+
+            $this->responder([
+                'exito' => true,
+                'mensaje' => 'Información personal actualizada correctamente.',
+                'usuario' => $resultado
+            ]);
+        } catch (PDOException $e) {
+            $this->responder([
+                'exito' => false,
+                'mensaje' => 'No se pudo actualizar el perfil. Comprueba que el nombre de usuario no esté ocupado.'
+            ], 409);
+        }
+    }
+
+    public function actualizarCorreo(): void
+    {
+        $idUsuario = (int) ($_SESSION['usuario']['id_usuario'] ?? 0);
+
+        if ($idUsuario <= 0) {
+            $this->responder([
+                'exito' => false,
+                'mensaje' => 'No hay una sesión activa.'
+            ], 401);
+        }
+
+        $datos = Request::json();
+        $correo = trim($datos['correo'] ?? '');
+
+        if (!filter_var($correo, FILTER_VALIDATE_EMAIL) || strlen($correo) > 120) {
+            $this->responder([
+                'exito' => false,
+                'mensaje' => 'Ingresa un correo electrónico válido.'
+            ], 400);
+        }
+
+        try {
+            $resultado = $this->usuario->actualizarCorreo(
+                $idUsuario,
+                $correo
+            );
+
+            $this->responder([
+                'exito' => true,
+                'mensaje' => 'Correo electrónico actualizado correctamente.',
+                'correo' => $resultado['correo'] ?? $correo
+            ]);
+        } catch (PDOException $e) {
+            $this->responder([
+                'exito' => false,
+                'mensaje' => 'No se pudo actualizar el correo. Es posible que ya esté registrado.'
+            ], 409);
+        }
+    }
+
+    public function cambiarContrasena(): void
+    {
+        $idUsuario = (int) ($_SESSION['usuario']['id_usuario'] ?? 0);
+
+        if ($idUsuario <= 0) {
+            $this->responder([
+                'exito' => false,
+                'mensaje' => 'No hay una sesión activa.'
+            ], 401);
+        }
+
+        $datos = Request::json();
+
+        $actual = $datos['contrasena_actual'] ?? '';
+        $nueva = $datos['contrasena_nueva'] ?? '';
+        $confirmacion = $datos['confirmar_contrasena'] ?? '';
+
+        if ($actual === '' || $nueva === '' || $confirmacion === '') {
+            $this->responder([
+                'exito' => false,
+                'mensaje' => 'Completa todos los campos de contraseña.'
+            ], 400);
+        }
+
+        if (!hash_equals($nueva, $confirmacion)) {
+            $this->responder([
+                'exito' => false,
+                'mensaje' => 'La confirmación de la contraseña no coincide.'
+            ], 400);
+        }
+
+        if (
+            strlen($nueva) < 8 ||
+            !preg_match('/[A-Z]/', $nueva) ||
+            !preg_match('/[a-z]/', $nueva) ||
+            !preg_match('/[0-9]/', $nueva) ||
+            !preg_match('/[^A-Za-z0-9]/', $nueva)
+        ) {
+            $this->responder([
+                'exito' => false,
+                'mensaje' => 'La contraseña debe tener al menos 8 caracteres, mayúscula, minúscula, número y carácter especial.'
+            ], 400);
+        }
+
+        $sesion = $this->usuario->consultarSesion($idUsuario);
+
+        if (!$sesion) {
+            $this->responder([
+                'exito' => false,
+                'mensaje' => 'No se encontró la cuenta.'
+            ], 404);
+        }
+
+        $cuenta = $this->usuario->buscarParaLogin(
+            $sesion['nombre_usuario']
+        );
+
+        if (!$cuenta || !password_verify($actual, $cuenta['contrasena'])) {
+            $this->responder([
+                'exito' => false,
+                'mensaje' => 'La contraseña actual es incorrecta.'
+            ], 401);
+        }
+
+        if (password_verify($nueva, $cuenta['contrasena'])) {
+            $this->responder([
+                'exito' => false,
+                'mensaje' => 'La nueva contraseña debe ser diferente a la actual.'
+            ], 400);
+        }
+
+        $hash = password_hash($nueva, PASSWORD_DEFAULT);
+
+        $this->usuario->actualizarContrasena($idUsuario, $hash);
+
+        $this->responder([
+            'exito' => true,
+            'mensaje' => 'Contraseña actualizada correctamente.'
         ]);
     }
 

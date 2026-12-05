@@ -7,10 +7,18 @@ require_once __DIR__ . '/../core/Router.php';
 $origen = $_SERVER['HTTP_ORIGIN'] ?? '';
 $origenPermitido = 'http://localhost:8081';
 
+// Validar origen
+if ($origen !== '' && $origen !== $origenPermitido) {
+    Response::json([
+        'exito' => false,
+        'mensaje' => 'Origen no autorizado.'
+    ], 403);
+}
+
 if ($origen === $origenPermitido) {
     header('Access-Control-Allow-Origin: ' . $origenPermitido);
     header('Access-Control-Allow-Credentials: true');
-    header('Access-Control-Allow-Headers: Content-Type');
+    header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With');
     header('Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS');
     header('Vary: Origin');
 }

@@ -1,164 +1,321 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración | NUMERA</title>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
-<title>Configuración | NUMERA</title>
+    <style>
+        .settings-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
 
-<link rel="stylesheet" href="css/estilos.css">
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+        .setting-item > div:first-child {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
 
+        .setting-item small {
+            color: var(--text-secondary, #777);
+        }
+
+        .setting-button {
+            cursor: pointer;
+        }
+
+        .setting-form {
+            display: none;
+            width: 100%;
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border-color, #ddd);
+        }
+
+        .setting-form.active {
+            display: block;
+        }
+
+        .setting-fields {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+            max-width: 650px;
+        }
+
+        .setting-field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .setting-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .setting-field label {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .setting-field input,
+        .setting-field select {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid var(--border-color, #ccc);
+            border-radius: 8px;
+            background: var(--card-bg, #fff);
+            color: var(--text-color, #222);
+            font: inherit;
+        }
+
+        .setting-form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .setting-cancel {
+            padding: 10px 16px;
+            border: 1px solid var(--border-color, #ccc);
+            border-radius: 8px;
+            background: transparent;
+            color: var(--text-color, #222);
+            cursor: pointer;
+        }
+
+        .setting-message {
+            display: none;
+            margin-top: 12px;
+            font-size: 13px;
+        }
+
+        .setting-message.visible {
+            display: block;
+        }
+
+        .setting-message.success {
+            color: #218653;
+        }
+
+        .setting-message.error {
+            color: #d04444;
+        }
+
+        @media (max-width: 600px) {
+            .setting-fields {
+                grid-template-columns: 1fr;
+            }
+
+            .setting-field.full {
+                grid-column: auto;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <aside class="sidebar">
+    <a href="estudiante.html" class="sidebar-logo">
+        √ <span>NUMERA</span>
+    </a>
 
-<a href="estudiante.html" class="sidebar-logo">
-√ <span>NUMERA</span>
-</a>
+    <nav class="sidebar-nav">
+        <a href="estudiante.html" class="sidebar-link">
+            <span class="sidebar-icon">⌂</span>
+            Inicio
+        </a>
 
-<nav class="sidebar-nav">
+        <a href="cursos-estudiante.html" class="sidebar-link">
+            <span class="sidebar-icon">▣</span>
+            Cursos
+        </a>
 
-<a href="estudiante.html" class="sidebar-link">
-<span class="sidebar-icon">⌂</span>
-Inicio
-</a>
+        <a href="progreso-estudiante.html" class="sidebar-link">
+            <span class="sidebar-icon">◒</span>
+            Mi progreso
+        </a>
 
-<a href="cursos-estudiante.html" class="sidebar-link">
-<span class="sidebar-icon">▣</span>
-Cursos
-</a>
+        <a href="mis-cursos-estudiante.html" class="sidebar-link">
+            <span class="sidebar-icon">🎓</span>
+            Mis cursos
+        </a>
 
-<a href="progreso-estudiante.html" class="sidebar-link">
-<span class="sidebar-icon">◒</span>
-Mi progreso
-</a>
+        <a href="mensajes-estudiante.html" class="sidebar-link">
+            <span class="sidebar-icon">✉</span>
+            Mensajes
+        </a>
+    </nav>
 
-<a href="mis-cursos-estudiante.html" class="sidebar-link">
-<span class="sidebar-icon">🎓</span>
-Mis cursos
-</a>
+    <div class="sidebar-bottom">
+        <a href="configuracion-estudiante.html" class="sidebar-link active">
+            <span class="sidebar-icon">⚙</span>
+            Configuración
+        </a>
 
-<a href="mensajes-estudiante.html" class="sidebar-link">
-<span class="sidebar-icon">✉</span>
-Mensajes
-</a>
-
-</nav>
-
-<div class="sidebar-bottom">
-
-<a href="configuracion-estudiante.html" class="sidebar-link active">
-<span class="sidebar-icon">⚙</span>
-Configuración
-</a>
-
-<a href="#" id="cerrarSesion" class="sidebar-link logout-link">
-<span class="sidebar-icon">↪</span>
-Cerrar sesión
-</a>
-
-</div>
-
+        <a href="#" id="cerrarSesion" class="sidebar-link logout-link">
+            <span class="sidebar-icon">↪</span>
+            Cerrar sesión
+        </a>
+    </div>
 </aside>
-
 
 <main class="dashboard">
 
-<header class="dashboard-header">
+    <header class="dashboard-header">
+        <div>
+            <p class="dashboard-welcome">Cuenta</p>
+            <h1>Configuración</h1>
+        </div>
 
-<div>
-<p class="dashboard-welcome">Cuenta</p>
-<h1>Configuración</h1>
-</div>
+        <div class="dashboard-actions">
+            <button class="theme-button" id="themeButton">☾</button>
 
-<div class="dashboard-actions">
+            <div class="user-mini">
+                <div class="user-avatar" id="avatarUsuario">A</div>
+                <div>
+                    <strong id="nombreUsuarioHeader">Cargando...</strong>
+                    <small>Estudiante</small>
+                </div>
+            </div>
+        </div>
+    </header>
 
-<button class="theme-button" id="themeButton">☾</button>
+    <div class="page-title">
+        <h1>Configuración de cuenta</h1>
+        <p>Administra tu información personal y preferencias.</p>
+    </div>
 
-<div class="user-mini">
+    <div class="settings-list">
 
-<div class="user-avatar">A</div>
+        <!-- INFORMACIÓN PERSONAL -->
+        <section class="setting-item">
+            <div>
+                <strong>Información personal</strong>
+                <small id="resumenPerfil">Consulta y modifica tus datos personales.</small>
+            </div>
 
-<div>
-<strong>Alex</strong>
-<small>Estudiante</small>
-</div>
+            <button type="button" class="setting-button" id="btnEditarPerfil">Editar</button>
 
-</div>
+            <form class="setting-form" id="formPerfil">
+                <div class="setting-fields">
+                    <div class="setting-field full">
+                        <label for="nombreCompleto">Nombre completo</label>
+                        <input type="text" id="nombreCompleto" maxlength="120" required>
+                    </div>
 
-</div>
+                    <div class="setting-field">
+                        <label for="nombreUsuario">Nombre de usuario</label>
+                        <input type="text" id="nombreUsuario" minlength="3" maxlength="40" required>
+                    </div>
 
-</header>
+                    <div class="setting-field">
+                        <label for="genero">Género</label>
+                        <select id="genero" required>
+                            <option value="femenino">Femenino</option>
+                            <option value="masculino">Masculino</option>
+                            <option value="otro">Otro</option>
+                            <option value="prefiero_no_especificarlo">Prefiero no especificarlo</option>
+                        </select>
+                    </div>
 
+                    <div class="setting-field">
+                        <label for="fechaNacimiento">Fecha de nacimiento</label>
+                        <input type="date" id="fechaNacimiento">
+                    </div>
+                </div>
 
-<div class="page-title">
+                <div class="setting-form-actions">
+                    <button type="submit" class="setting-button">Guardar cambios</button>
+                    <button type="button" class="setting-cancel" data-cancelar="formPerfil">Cancelar</button>
+                </div>
 
-<h1>Configuración de cuenta</h1>
+                <p class="setting-message" id="mensajePerfil" role="status"></p>
+            </form>
+        </section>
 
-<p>Administra tu información personal y preferencias.</p>
+        <!-- CORREO -->
+        <section class="setting-item">
+            <div>
+                <strong>Correo electrónico</strong>
+                <small id="resumenCorreo">Cargando correo...</small>
+            </div>
 
-</div>
+            <button type="button" class="setting-button" id="btnEditarCorreo">Cambiar</button>
 
+            <form class="setting-form" id="formCorreo">
+                <div class="setting-fields">
+                    <div class="setting-field full">
+                        <label for="nuevoCorreo">Nuevo correo electrónico</label>
+                        <input type="email" id="nuevoCorreo" maxlength="120" required>
+                    </div>
+                </div>
 
-<div class="settings-list">
+                <div class="setting-form-actions">
+                    <button type="submit" class="setting-button">Guardar correo</button>
+                    <button type="button" class="setting-cancel" data-cancelar="formCorreo">Cancelar</button>
+                </div>
 
-<div class="setting-item">
+                <p class="setting-message" id="mensajeCorreo" role="status"></p>
+            </form>
+        </section>
 
-<div>
-<strong>Información personal</strong>
-<small>Nombre, género y fecha de nacimiento.</small>
-</div>
+        <!-- CONTRASEÑA -->
+        <section class="setting-item">
+            <div>
+                <strong>Contraseña</strong>
+                <small>Actualiza tu contraseña para mantener segura tu cuenta.</small>
+            </div>
 
-<button class="setting-button">Editar</button>
+            <button type="button" class="setting-button" id="btnEditarContrasena">Cambiar</button>
 
-</div>
+            <form class="setting-form" id="formContrasena">
+                <div class="setting-fields">
+                    <div class="setting-field full">
+                        <label for="contrasenaActual">Contraseña actual</label>
+                        <input type="password" id="contrasenaActual" autocomplete="current-password" required>
+                    </div>
 
+                    <div class="setting-field">
+                        <label for="contrasenaNueva">Nueva contraseña</label>
+                        <input type="password" id="contrasenaNueva" autocomplete="new-password" required>
+                    </div>
 
-<div class="setting-item">
+                    <div class="setting-field">
+                        <label for="confirmarContrasena">Confirmar nueva contraseña</label>
+                        <input type="password" id="confirmarContrasena" autocomplete="new-password" required>
+                    </div>
+                </div>
 
-<div>
-<strong>Correo electrónico</strong>
-<small>alex@correo.com</small>
-</div>
+                <div class="setting-form-actions">
+                    <button type="submit" class="setting-button">Actualizar contraseña</button>
+                    <button type="button" class="setting-cancel" data-cancelar="formContrasena">Cancelar</button>
+                </div>
 
-<button class="setting-button">Cambiar</button>
+                <p class="setting-message" id="mensajeContrasena" role="status"></p>
+            </form>
+        </section>
 
-</div>
-
-
-<div class="setting-item">
-
-<div>
-<strong>Contraseña</strong>
-<small>Actualiza tu contraseña.</small>
-</div>
-
-<button class="setting-button">Cambiar</button>
-
-</div>
-
-
-<div class="setting-item">
-
-<div>
-<strong>Foto de perfil</strong>
-<small>Actualiza tu imagen de usuario.</small>
-</div>
-
-<button class="setting-button">Cambiar</button>
-
-</div>
-
-</div>
-
+    </div>
 </main>
 
 <script src="js/script.js"></script>
+<script src="js/configuracion-estudiante.js"></script>
 
 </body>
 </html>

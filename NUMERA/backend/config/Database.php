@@ -24,7 +24,7 @@ class Database
         }
 
         $host = $config['DB_HOST'] ?? '127.0.0.1';
-        $puerto = $config['DB_PORT'] ?? '3307';
+        $puerto = $config['DB_PORT'] ?? '3310';
         $nombreBD = $config['DB_NAME'] ?? 'numera';
         $usuario = $config['DB_USER'] ?? 'root';
         $contrasena = $config['DB_PASS'] ?? '';

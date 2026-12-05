@@ -36,7 +36,6 @@ class Usuario
         ]);
 
         $resultado = $stmt->fetch(PDO::FETCH_ASSOC);
-
         $stmt->closeCursor();
 
         return $resultado ?: [];
@@ -51,7 +50,6 @@ class Usuario
         $stmt->execute([$identificador]);
 
         $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
-
         $stmt->closeCursor();
 
         return $usuario ?: null;
@@ -66,7 +64,6 @@ class Usuario
         $stmt->execute([$idUsuario]);
 
         $resultado = $stmt->fetch(PDO::FETCH_ASSOC);
-
         $stmt->closeCursor();
 
         return $resultado ?: [];
@@ -79,7 +76,6 @@ class Usuario
         );
 
         $stmt->execute([$idUsuario]);
-
         $stmt->closeCursor();
     }
 
@@ -92,9 +88,69 @@ class Usuario
         $stmt->execute([$idUsuario]);
 
         $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
-
         $stmt->closeCursor();
 
         return $usuario ?: null;
+    }
+
+    public function actualizarPerfil(
+        int $idUsuario,
+        string $nombreCompleto,
+        string $nombreUsuario,
+        string $genero,
+        ?string $fechaNacimiento
+    ): array {
+        // Recuperar la foto actual para conservarla.
+        $actual = $this->consultarSesion($idUsuario);
+
+        if (!$actual) {
+            throw new RuntimeException('No se encontró el usuario.');
+        }
+
+        $stmt = $this->conexion->prepare(
+            "CALL SP_ActualizarPerfilUsuario(?, ?, ?, ?, ?, ?)"
+        );
+
+        $stmt->execute([
+            $idUsuario,
+            $nombreCompleto,
+            $nombreUsuario,
+            $genero,
+            $fechaNacimiento,
+            $actual['foto_perfil'] ?? null
+        ]);
+
+        $resultado = $stmt->fetch(PDO::FETCH_ASSOC);
+        $stmt->closeCursor();
+
+        return $resultado ?: [];
+    }
+
+    public function actualizarCorreo(
+        int $idUsuario,
+        string $correo
+    ): array {
+        $stmt = $this->conexion->prepare(
+            "CALL SP_ActualizarCorreoUsuario(?, ?)"
+        );
+
+        $stmt->execute([$idUsuario, $correo]);
+
+        $resultado = $stmt->fetch(PDO::FETCH_ASSOC);
+        $stmt->closeCursor();
+
+        return $resultado ?: [];
+    }
+
+    public function actualizarContrasena(
+        int $idUsuario,
+        string $contrasenaHash
+    ): void {
+        $stmt = $this->conexion->prepare(
+            "CALL SP_ActualizarContrasenaUsuario(?, ?)"
+        );
+
+        $stmt->execute([$idUsuario, $contrasenaHash]);
+        $stmt->closeCursor();
     }
 }

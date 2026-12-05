@@ -1,178 +1,362 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mensajes | NUMERA</title>
 
-<title>Mensajes | NUMERA</title>
+    <link rel="stylesheet" href="css/estilos.css">
 
-<link rel="stylesheet" href="css/estilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .messages-layout {
+            display: grid;
+            grid-template-columns: 300px minmax(0, 1fr);
+            gap: 20px;
+            min-height: 550px;
+        }
 
+        .message-list,
+        .chat-area {
+            background: var(--card-bg, #fff);
+            border: 1px solid var(--border-color, #e5e7eb);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .message-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message-list-title {
+            padding: 18px;
+            border-bottom: 1px solid var(--border-color, #e5e7eb);
+            font-weight: 700;
+        }
+
+        .message-contact {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border-color, #e5e7eb);
+            transition: background .2s;
+        }
+
+        .message-contact:hover,
+        .message-contact.active {
+            background: var(--hover-bg, #f3f4f6);
+        }
+
+        .message-contact-info {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .message-contact-info strong,
+        .message-contact-info small {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .message-contact-info small {
+            opacity: .7;
+        }
+
+        .chat-area {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .chat-header {
+            padding: 18px;
+            border-bottom: 1px solid var(--border-color, #e5e7eb);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .chat-header small {
+            opacity: .7;
+        }
+
+        .chat-messages {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex: 1;
+            min-height: 300px;
+            max-height: 480px;
+            overflow-y: auto;
+        }
+
+        .chat-message {
+            max-width: 78%;
+            padding: 12px 15px;
+            border-radius: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .chat-message.received {
+    align-self: flex-start;
+    background: var(--message-received, #dedede);
+    color: #252525;
+}
+
+.chat-message.sent {
+    align-self: flex-end;
+    background: var(--message-sent, #c5d9f5);
+    color: #202b3a;
+}
+
+        .chat-message small {
+            display: block;
+            margin-top: 7px;
+            font-size: 11px;
+            opacity: .65;
+        }
+
+        .chat-subject {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .chat-input {
+            padding: 15px;
+            border-top: 1px solid var(--border-color, #e5e7eb);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .chat-input input,
+        .chat-input textarea {
+            width: 100%;
+            padding: 11px 13px;
+            border: 1px solid var(--border-color, #d1d5db);
+            border-radius: 8px;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+        }
+
+        .chat-input textarea {
+            resize: vertical;
+            min-height: 75px;
+        }
+
+        .chat-send-row {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .chat-input button {
+            padding: 11px 22px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .chat-input button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .messages-status {
+            padding: 18px;
+            opacity: .7;
+            text-align: center;
+        }
+
+        .messages-error {
+            color: #dc3545;
+            padding: 12px 15px;
+        }
+
+        .messages-empty {
+            margin: auto;
+            padding: 25px;
+            text-align: center;
+            opacity: .7;
+        }
+
+        .message-contact .user-avatar {
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 800px) {
+            .messages-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .message-list {
+                max-height: 260px;
+                overflow-y: auto;
+            }
+
+            .chat-messages {
+                min-height: 280px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <aside class="sidebar">
 
-<a href="estudiante.html" class="sidebar-logo">
-√ <span>NUMERA</span>
-</a>
+    <a href="estudiante.html" class="sidebar-logo">
+        √ <span>NUMERA</span>
+    </a>
 
-<nav class="sidebar-nav">
+    <nav class="sidebar-nav">
 
-<a href="estudiante.html" class="sidebar-link">
-<span class="sidebar-icon">⌂</span>
-Inicio
-</a>
+        <a href="estudiante.html" class="sidebar-link">
+            <span class="sidebar-icon">⌂</span>
+            Inicio
+        </a>
 
-<a href="cursos-estudiante.html" class="sidebar-link">
-<span class="sidebar-icon">▣</span>
-Cursos
-</a>
+        <a href="cursos-estudiante.html" class="sidebar-link">
+            <span class="sidebar-icon">▣</span>
+            Cursos
+        </a>
 
-<a href="progreso-estudiante.html" class="sidebar-link">
-<span class="sidebar-icon">◒</span>
-Mi progreso
-</a>
+        <a href="progreso-estudiante.html" class="sidebar-link">
+            <span class="sidebar-icon">◒</span>
+            Mi progreso
+        </a>
 
-<a href="mis-cursos-estudiante.html" class="sidebar-link">
-<span class="sidebar-icon">🎓</span>
-Mis cursos
-</a>
+        <a href="mis-cursos-estudiante.html" class="sidebar-link">
+            <span class="sidebar-icon">🎓</span>
+            Mis cursos
+        </a>
 
-<a href="mensajes-estudiante.html" class="sidebar-link active">
-<span class="sidebar-icon">✉</span>
-Mensajes
-</a>
+        <a href="mensajes-estudiante.html" class="sidebar-link active">
+            <span class="sidebar-icon">✉</span>
+            Mensajes
+        </a>
 
-</nav>
+    </nav>
 
-<div class="sidebar-bottom">
+    <div class="sidebar-bottom">
 
-<a href="configuracion-estudiante.html" class="sidebar-link">
-<span class="sidebar-icon">⚙</span>
-Configuración
-</a>
+        <a href="configuracion-estudiante.html" class="sidebar-link">
+            <span class="sidebar-icon">⚙</span>
+            Configuración
+        </a>
 
-<a href="#" id="cerrarSesion" class="sidebar-link logout-link">
-<span class="sidebar-icon">↪</span>
-Cerrar sesión
-</a>
+        <a href="#" id="cerrarSesion" class="sidebar-link logout-link">
+            <span class="sidebar-icon">↪</span>
+            Cerrar sesión
+        </a>
 
-</div>
+    </div>
 
 </aside>
 
-
 <main class="dashboard">
 
-<header class="dashboard-header">
+    <header class="dashboard-header">
 
-<div>
-<p class="dashboard-welcome">Comunicación</p>
-<h1>Mensajes</h1>
-</div>
+        <div>
+            <p class="dashboard-welcome">Comunicación</p>
+            <h1>Mensajes</h1>
+        </div>
 
-<div class="dashboard-actions">
+        <div class="dashboard-actions">
 
-<button class="theme-button" id="themeButton">☾</button>
+            <button class="theme-button" id="themeButton">☾</button>
 
-<div class="user-mini">
+            <div class="user-mini">
+                <div class="user-avatar">A</div>
 
-<div class="user-avatar">A</div>
+                <div>
+                    <strong>Alejandra</strong>
+                    <small>Estudiante</small>
+                </div>
+            </div>
 
-<div>
-<strong>Alex</strong>
-<small>Estudiante</small>
-</div>
+        </div>
 
-</div>
+    </header>
 
-</div>
+    <div id="mensajesEstado" class="messages-status">
+        Cargando tus mensajes...
+    </div>
 
-</header>
+    <div class="messages-layout">
 
+        <section class="message-list">
 
-<div class="messages-layout">
+            <div class="message-list-title">
+                Contactos de mis cursos
+            </div>
 
-<div class="message-list">
+            <div id="listaContactos">
+                <p class="messages-status">Cargando contactos...</p>
+            </div>
 
-<div class="message-contact active">
+        </section>
 
-<div class="user-avatar">P</div>
+        <section class="chat-area">
 
-<div class="message-contact-info">
+            <header class="chat-header">
+                <strong id="chatNombre">Selecciona un contacto</strong>
+                <small id="chatCurso">Tus conversaciones académicas aparecerán aquí.</small>
+            </header>
 
-<strong>Profesor</strong>
+            <div class="chat-messages" id="chatMensajes">
+                <div class="messages-empty">
+                    Selecciona un contacto para consultar tus mensajes.
+                </div>
+            </div>
 
-<small>Álgebra desde cero</small>
+            <form class="chat-input" id="formMensaje">
 
-</div>
+                <input
+                    type="text"
+                    id="mensajeAsunto"
+                    maxlength="150"
+                    placeholder="Asunto (opcional)"
+                >
 
-</div>
+                <textarea
+                    id="mensajeTexto"
+                    maxlength="5000"
+                    placeholder="Escribe un mensaje..."
+                    required
+                ></textarea>
 
+                <div id="mensajeError" class="messages-error" hidden></div>
 
-<div class="message-contact">
+                <div class="chat-send-row">
+                    <button type="submit" id="btnEnviarMensaje" disabled>
+                        Enviar
+                    </button>
+                </div>
 
-<div class="user-avatar">M</div>
+            </form>
 
-<div class="message-contact-info">
+        </section>
 
-<strong>Mariana López</strong>
-
-<small>Introducción al cálculo</small>
-
-</div>
-
-</div>
-
-</div>
-
-
-<div class="chat-area">
-
-<div class="chat-header">
-
-<strong>Profesor</strong>
-
-</div>
-
-
-<div class="chat-messages">
-
-<div class="chat-message received">
-Hola, ¿tienes alguna duda sobre el nivel 4?
-</div>
-
-<div class="chat-message sent">
-Sí, tengo una duda con las ecuaciones cuadráticas.
-</div>
-
-<div class="chat-message received">
-Claro, puedes revisar nuevamente el video del nivel. También puedo ayudarte por aquí.
-</div>
-
-</div>
-
-
-<div class="chat-input">
-
-<input type="text" placeholder="Escribe un mensaje...">
-
-<button>Enviar</button>
-
-</div>
-
-</div>
-
-</div>
+    </div>
 
 </main>
 
 <script src="js/script.js"></script>
+<script src="js/mensajes-estudiante.js"></script>
 
 </body>
 </html>

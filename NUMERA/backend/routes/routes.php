@@ -20,7 +20,17 @@ require_once __DIR__ . '/../controllers/NivelController.php';
 require_once __DIR__ . '/../models/Inscripcion.php';
 require_once __DIR__ . '/../controllers/InscripcionController.php';
 
-// Conexión e inyección de dependencias
+require_once __DIR__ . '/../models/Compra.php';
+require_once __DIR__ . '/../services/StripeService.php';
+require_once __DIR__ . '/../controllers/CompraController.php';
+
+require_once __DIR__ . '/../models/Mensaje.php';
+require_once __DIR__ . '/../controllers/MensajeController.php';
+
+// ======================================
+// CONEXIÓN E INYECCIÓN DE DEPENDENCIAS
+// ======================================
+
 $db = Database::conectar();
 
 $healthController = new HealthController();
@@ -35,152 +45,404 @@ $nivelController = new NivelController($nivelModel);
 $inscripcionModel = new Inscripcion($db);
 $inscripcionController = new InscripcionController($inscripcionModel);
 
-// Rutas públicas
+$compraModel = new Compra($db);
+$stripeService = new StripeService();
+
+$mensajeModel = new Mensaje($db);
+$mensajeController = new MensajeController($mensajeModel);
+
+$compraController = new CompraController(
+    $compraModel,
+    $stripeService
+);
+
+// ======================================
+// AUXILIAR PARA PROTEGER RUTAS
+// ======================================
+
+$proteger = static function (array $roles, callable $accion): callable {
+    return static function (...$parametros) use ($roles, $accion): void {
+        AuthMiddleware::permitirRoles($roles);
+
+        call_user_func_array($accion, $parametros);
+    };
+};
+
+// Roles disponibles:
+// estudiante
+// instructor
+// administrador
+
+$rolesAutenticados = [
+    'estudiante',
+    'instructor',
+    'administrador'
+];
+
+$rolesGestionCursos = [
+    'instructor',
+];
+
+// ======================================
+// RUTAS PÚBLICAS
+// ======================================
+
 $router->get('/health', [$healthController, 'comprobar']);
 
 $router->post('/auth/registro', [$authController, 'registrar']);
 $router->post('/auth/login', [$authController, 'iniciarSesion']);
 
-// Rutas de sesión
 $router->get('/auth/sesion', [$authController, 'consultarSesion']);
 $router->post('/auth/logout', [$authController, 'cerrarSesion']);
 
-// Ruta protegida: requiere iniciar sesión
-$router->get('/auth/privada', function () {
-    AuthMiddleware::autenticar();
 
-    Response::json([
-        'exito' => true,
-        'mensaje' => 'Acceso autorizado. Tienes una sesión activa.'
-    ]);
-});
+// ======================================
+// CONFIGURACIÓN DE CUENTA
+// ======================================
 
-// Ruta protegida: requiere rol de administrador
-$router->get('/auth/admin', function () {
-    AuthMiddleware::permitirRoles(['administrador']);
+// Actualizar información personal.
+$router->put(
+    '/estudiante/configuracion/perfil',
+    $proteger(['estudiante'], [$authController, 'actualizarPerfil'])
+);
 
-    Response::json([
-        'exito' => true,
-        'mensaje' => 'Acceso autorizado para administrador.'
-    ]);
-});
+// Actualizar correo electrónico.
+$router->put(
+    '/estudiante/configuracion/correo',
+    $proteger(['estudiante'], [$authController, 'actualizarCorreo'])
+);
+
+// Cambiar contraseña.
+$router->put(
+    '/estudiante/configuracion/contrasena',
+    $proteger(['estudiante'], [$authController, 'cambiarContrasena'])
+);
+
+
+// ======================================
+// RUTAS DE PRUEBA DE AUTENTICACIÓN
+// ======================================
+
+// Cualquier usuario con sesión activa
+$router->get(
+    '/auth/privada',
+    $proteger($rolesAutenticados, static function (): void {
+        Response::json([
+            'exito' => true,
+            'mensaje' => 'Acceso autorizado. Tienes una sesión activa.'
+        ]);
+    })
+);
+
+// Exclusiva para administradores
+$router->get(
+    '/auth/admin',
+    $proteger(['administrador'], static function (): void {
+        Response::json([
+            'exito' => true,
+            'mensaje' => 'Acceso autorizado para administrador.'
+        ]);
+    })
+);
 
 // ======================================
 // MÓDULO DE CURSOS
 // ======================================
 
-// Catálogo público de cursos
+// Catálogo público
 $router->get('/cursos', [$cursoController, 'catalogo']);
 
-// Detalle de un curso
+// Detalle público de un curso
 $router->get('/cursos/{id}', [$cursoController, 'consultar']);
 
-// Cursos del profesor autenticado
-$router->get('/profesor/cursos', [$cursoController, 'misCursos']);
+// Cursos del instructor autenticado
+$router->get(
+    '/profesor/cursos',
+    $proteger(['instructor'], [$cursoController, 'misCursos'])
+);
 
 // Crear curso
-$router->post('/cursos', [$cursoController, 'crear']);
+$router->post(
+    '/cursos',
+    $proteger($rolesGestionCursos, [$cursoController, 'crear'])
+);
 
 // Modificar curso
-$router->put('/cursos/{id}', [$cursoController, 'modificar']);
+$router->put(
+    '/cursos/{id}',
+    $proteger($rolesGestionCursos, [$cursoController, 'modificar'])
+);
 
 // Publicar o despublicar curso
-$router->patch('/cursos/{id}/estado', [$cursoController, 'estado']);
+$router->patch(
+    '/cursos/{id}/estado',
+    $proteger($rolesGestionCursos, [$cursoController, 'estado'])
+);
 
 // Eliminación lógica del curso
-$router->delete('/cursos/{id}', [$cursoController, 'eliminar']);
-
+$router->delete(
+    '/cursos/{id}',
+    $proteger($rolesGestionCursos, [$cursoController, 'eliminar'])
+);
 
 // ======================================
 // MÓDULO DE NIVELES
 // ======================================
 
 // Consultar niveles de un curso
+// Consulta pública de niveles de un curso publicado
 $router->get(
     '/cursos/{id}/niveles',
-    [$nivelController, 'consultarPorCurso']
+    [$nivelController, 'nivelesPublicosPorCurso']
 );
 
-// Crear nivel dentro de un curso
+// Consulta administrativa de niveles del instructor
+$router->get(
+    '/profesor/cursos/{id}/niveles',
+    $proteger(
+        ['instructor'],
+        [$nivelController, 'consultarPorCurso']
+    )
+);
+
+// Crear nivel
 $router->post(
     '/cursos/{id}/niveles',
-    [$nivelController, 'crear']
+    $proteger($rolesGestionCursos, [$nivelController, 'crear'])
 );
 
 // Modificar nivel
 $router->put(
     '/niveles/{id}',
-    [$nivelController, 'modificar']
+    $proteger($rolesGestionCursos, [$nivelController, 'modificar'])
 );
 
 // Activar o desactivar nivel
 $router->patch(
     '/niveles/{id}/estado',
-    [$nivelController, 'estado']
+    $proteger($rolesGestionCursos, [$nivelController, 'estado'])
 );
 
 // ======================================
 // MÓDULO DE CONTENIDOS
 // ======================================
 
-// Consultar contenidos de un nivel
+// Consultar contenidos desde el módulo de gestión.
+// Los estudiantes utilizan la ruta protegida de abajo.
 $router->get(
     '/niveles/{id}/contenidos',
-    [$nivelController, 'consultarContenidos']
+    $proteger($rolesGestionCursos, [$nivelController, 'consultarContenidos'])
 );
 
-// Agregar contenido a un nivel
+// Agregar contenido
 $router->post(
     '/niveles/{id}/contenidos',
-    [$nivelController, 'crearContenido']
+    $proteger($rolesGestionCursos, [$nivelController, 'crearContenido'])
 );
 
 // Modificar contenido
 $router->put(
     '/contenidos/{id}',
-    [$nivelController, 'modificarContenido']
+    $proteger($rolesGestionCursos, [$nivelController, 'modificarContenido'])
 );
 
 // Eliminar contenido
 $router->delete(
     '/contenidos/{id}',
-    [$nivelController, 'eliminarContenido']
+    $proteger($rolesGestionCursos, [$nivelController, 'eliminarContenido'])
 );
 
-
+// ======================================
 // INSCRIPCIONES Y ACCESO DE ESTUDIANTES
+// ======================================
 
+// Cursos inscritos
 $router->get(
     '/estudiante/cursos',
-    [$inscripcionController, 'misCursos']
+    $proteger(['estudiante'], [$inscripcionController, 'misCursos'])
 );
 
+
+// Consultar Kardex y estadísticas del estudiante
+$router->get(
+    '/estudiante/kardex',
+    $proteger(['estudiante'], [$inscripcionController, 'kardex'])
+);
+
+
+// Inscribirse a un curso
 $router->post(
     '/estudiante/cursos/{id}/inscripcion',
-    [$inscripcionController, 'inscribirCurso']
+    $proteger(['estudiante'], [$inscripcionController, 'inscribirCurso'])
 );
 
+// Inscribirse a un nivel
 $router->post(
     '/estudiante/niveles/{id}/inscripcion',
-    [$inscripcionController, 'inscribirNivel']
+    $proteger(['estudiante'], [$inscripcionController, 'inscribirNivel'])
 );
 
+// Validar acceso a un nivel
 $router->get(
     '/estudiante/niveles/{id}/acceso',
-    [$inscripcionController, 'validarAcceso']
+    $proteger(['estudiante'], [$inscripcionController, 'validarAcceso'])
 );
 
+// Consultar contenidos disponibles para el estudiante
 $router->get(
     '/estudiante/niveles/{id}/contenidos',
-    [$inscripcionController, 'contenidos']
+    $proteger(['estudiante'], [$inscripcionController, 'contenidos'])
 );
 
+// Marcar un contenido como completado
+$router->post(
+    '/estudiante/contenidos/{id}/completado',
+    $proteger(['estudiante'], [$inscripcionController, 'marcarContenidoCompletado'])
+);
+
+// Actualizar progreso
 $router->patch(
     '/estudiante/niveles/{id}/progreso',
-    [$inscripcionController, 'actualizarProgreso']
+    $proteger(['estudiante'], [$inscripcionController, 'actualizarProgreso'])
 );
 
+// Consultar progreso de un curso
 $router->get(
     '/estudiante/cursos/{id}/progreso',
-    [$inscripcionController, 'progresoCurso']
+    $proteger(['estudiante'], [$inscripcionController, 'progresoCurso'])
+);
+
+// ======================================
+// MÓDULO DE DIPLOMAS
+// ======================================
+
+// Consultar si el estudiante tiene un diploma del curso.
+$router->get(
+    '/estudiante/cursos/{id}/diploma',
+    $proteger(
+        ['estudiante'],
+        [$inscripcionController, 'consultarDiploma']
+    )
+);
+
+// Generar el diploma del curso completado.
+$router->post(
+    '/estudiante/cursos/{id}/diploma',
+    $proteger(
+        ['estudiante'],
+        [$inscripcionController, 'generarDiploma']
+    )
+);
+
+// Descargar el diploma en PDF.
+$router->get(
+    '/estudiante/cursos/{id}/diploma/descargar',
+    $proteger(
+        ['estudiante'],
+        [$inscripcionController, 'descargarDiploma']
+    )
+);
+
+// ======================================
+// MÓDULO DE COMPRAS Y PAGOS CON STRIPE
+// ======================================
+
+// Crear una compra pendiente e iniciar Stripe Checkout.
+$router->post(
+    '/estudiante/compras/checkout',
+    $proteger(['estudiante'], [$compraController, 'crearCheckout'])
+);
+
+// Confirmar el pago después del regreso desde Stripe.
+$router->get(
+    '/estudiante/compras/confirmar/{id}',
+    $proteger(
+        ['estudiante'],
+        [$compraController, 'confirmar']
+    )
+);
+
+
+// ======================================
+// MÓDULO DE MENSAJES
+// ======================================
+
+// ------------------------------
+// ESTUDIANTE
+// ------------------------------
+
+// Consultar contactos permitidos.
+$router->get(
+    '/estudiante/mensajes/contactos',
+    $proteger(
+        ['estudiante'],
+        [$mensajeController, 'contactos']
+    )
+);
+
+// Consultar mensajes.
+$router->get(
+    '/estudiante/mensajes',
+    $proteger(
+        ['estudiante'],
+        [$mensajeController, 'listar']
+    )
+);
+
+// Enviar mensaje.
+$router->post(
+    '/estudiante/mensajes',
+    $proteger(
+        ['estudiante'],
+        [$mensajeController, 'enviar']
+    )
+);
+
+// Marcar mensaje como leído.
+$router->patch(
+    '/estudiante/mensajes/{id}/leido',
+    $proteger(
+        ['estudiante'],
+        [$mensajeController, 'marcarLeido']
+    )
+);
+
+// ------------------------------
+// INSTRUCTOR
+// ------------------------------
+
+// Consultar contactos permitidos.
+$router->get(
+    '/profesor/mensajes/contactos',
+    $proteger(
+        ['instructor'],
+        [$mensajeController, 'contactos']
+    )
+);
+
+// Consultar mensajes.
+$router->get(
+    '/profesor/mensajes',
+    $proteger(
+        ['instructor'],
+        [$mensajeController, 'listar']
+    )
+);
+
+// Enviar mensaje.
+$router->post(
+    '/profesor/mensajes',
+    $proteger(
+        ['instructor'],
+        [$mensajeController, 'enviar']
+    )
+);
+
+// Marcar mensaje como leído.
+$router->patch(
+    '/profesor/mensajes/{id}/leido',
+    $proteger(
+        ['instructor'],
+        [$mensajeController, 'marcarLeido']
+    )
 );

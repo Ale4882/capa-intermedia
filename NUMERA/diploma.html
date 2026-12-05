@@ -1,147 +1,317 @@
+
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diploma | NUMERA</title>
 
-<title>Diploma | NUMERA</title>
+    <link rel="stylesheet" href="css/estilos.css">
 
-<link rel="stylesheet" href="css/estilos.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        .diploma-page {
+            width: 100%;
+            max-width: 1050px;
+            margin: 30px auto;
+        }
+
+        .diploma {
+            position: relative;
+            padding: 55px 35px;
+            text-align: center;
+            background: var(--card-bg, #fff);
+            color: var(--text-color, #222);
+            border: 2px solid var(--primary-color, #7257d9);
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, .06);
+            overflow-wrap: anywhere;
+        }
+
+        .diploma-symbol {
+            font-family: 'Space Mono', monospace;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color, #7257d9);
+        }
+
+        .diploma-small {
+            margin: 8px 0 20px;
+            font-family: 'Space Mono', monospace;
+            font-size: .75rem;
+            letter-spacing: .12em;
+            opacity: .7;
+        }
+
+        .diploma h1 {
+            margin: 0 0 25px;
+            font-size: clamp(1.8rem, 4vw, 2.7rem);
+        }
+
+        .diploma h2 {
+            margin: 15px 0;
+            color: var(--primary-color, #7257d9);
+            font-size: clamp(1.4rem, 3vw, 2rem);
+        }
+
+        .diploma p {
+            line-height: 1.7;
+        }
+
+        .diploma-date {
+            display: block;
+            margin: 12px 0;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .diploma-line {
+            width: 180px;
+            height: 1px;
+            margin: 30px auto 15px;
+            background: var(--border-color, #ccc);
+        }
+
+        .diploma-instructor {
+            margin-bottom: 25px;
+        }
+
+        .diploma-code {
+            display: inline-block;
+            padding: 9px 13px;
+            border: 1px dashed var(--border-color, #ccc);
+            border-radius: 8px;
+            font-family: 'Space Mono', monospace;
+            font-size: .8rem;
+            overflow-wrap: anywhere;
+        }
+
+        .diploma-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .diploma-actions button {
+            padding: 13px 20px;
+            border: none;
+            border-radius: 9px;
+            background: var(--primary-color, #7257d9);
+            color: white;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .diploma-actions button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .diploma-message {
+            padding: 18px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color, #ddd);
+            border-radius: 12px;
+            background: var(--card-bg, #fff);
+        }
+
+        .diploma-message[hidden] {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .diploma {
+                padding: 35px 18px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white !important;
+            }
+
+            .sidebar,
+            .dashboard-header,
+            .diploma-actions,
+            .diploma-message {
+                display: none !important;
+            }
+
+            .dashboard {
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            .diploma-page {
+                max-width: none;
+                margin: 0;
+            }
+
+            .diploma {
+                min-height: 85vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                box-shadow: none;
+                border: 3px solid #7257d9;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<aside class="sidebar">
+    <aside class="sidebar">
 
-<a href="estudiante.html" class="sidebar-logo">
-√ <span>NUMERA</span>
-</a>
+        <a href="estudiante.html" class="sidebar-logo">
+            √ <span>NUMERA</span>
+        </a>
 
-<nav class="sidebar-nav">
+        <nav class="sidebar-nav">
 
-<a href="estudiante.html" class="sidebar-link">
-⌂ <span>Inicio</span>
-</a>
+            <a href="estudiante.html" class="sidebar-link">
+                ⌂ <span>Inicio</span>
+            </a>
 
-<a href="cursos.html" class="sidebar-link">
-▣ <span>Cursos</span>
-</a>
+            <a href="cursos-estudiante.html" class="sidebar-link">
+                ▣ <span>Cursos</span>
+            </a>
 
-<a href="progreso.html" class="sidebar-link">
-◐ <span>Mi progreso</span>
-</a>
+            <a href="progreso-estudiante.html" class="sidebar-link">
+                ◐ <span>Mi progreso</span>
+            </a>
 
-<a href="mis-cursos.html" class="sidebar-link active">
-🎓 <span>Mis cursos</span>
-</a>
+            <a href="mis-cursos-estudiante.html" class="sidebar-link active">
+                🎓 <span>Mis cursos</span>
+            </a>
 
-<a href="mensajes.html" class="sidebar-link">
-✉ <span>Mensajes</span>
-</a>
+            <a href="mensajes-estudiante.html" class="sidebar-link">
+                ✉ <span>Mensajes</span>
+            </a>
 
-</nav>
+        </nav>
 
-<div class="sidebar-bottom">
+        <div class="sidebar-bottom">
 
-<a href="estudiante-configuracion.html" class="sidebar-link">
-⚙ <span>Configuración</span>
-</a>
+            <a href="configuracion-estudiante.html" class="sidebar-link">
+                ⚙ <span>Configuración</span>
+            </a>
 
-<a href="#" id="cerrarSesion" class="sidebar-link logout-link">
-↪ <span>Cerrar sesión</span>
-</a>
+            <a href="#" id="cerrarSesion" class="sidebar-link logout-link">
+                ↪ <span>Cerrar sesión</span>
+            </a>
 
-</div>
+        </div>
 
-</aside>
+    </aside>
 
+    <main class="dashboard">
 
-<main class="dashboard">
+        <header class="dashboard-header">
 
-<header class="dashboard-header">
+            <div>
+                <p class="dashboard-welcome">Mi progreso</p>
+                <h1>Mi diploma 🎓</h1>
+            </div>
 
-<div>
+            <div class="dashboard-actions">
 
-<p class="dashboard-welcome">Mi progreso</p>
+                <button class="theme-button" id="themeButton">
+                    ☾
+                </button>
 
-<h1>Diploma</h1>
+                <div class="user-mini">
+                    <div class="user-avatar" id="avatarEstudiante">E</div>
 
-</div>
+                    <div>
+                        <strong id="nombreMini">Estudiante</strong>
+                        <small>Estudiante</small>
+                    </div>
+                </div>
 
-<div class="dashboard-actions">
+            </div>
 
-<button class="theme-button" id="themeButton">☾</button>
+        </header>
 
-<div class="user-mini">
+        <div class="diploma-page">
 
-<div class="user-avatar">A</div>
+            <a href="mis-cursos-estudiante.html" class="back-link">
+                ← Volver a mis cursos
+            </a>
 
-<div>
-<strong>Alex</strong>
-<small>Estudiante</small>
-</div>
+            <div id="diplomaMessage" class="diploma-message">
+                Consultando tu diploma...
+            </div>
 
-</div>
+            <div id="diplomaContainer" class="diploma" hidden>
 
-</div>
+                <div class="diploma-symbol">√</div>
 
-</header>
+                <p class="diploma-small">
+                    NUMERA · PLATAFORMA DE APRENDIZAJE
+                </p>
 
+                <h1>Diploma de finalización</h1>
 
-<div class="diploma-page">
+                <p>Se hace constar que</p>
 
-<div class="diploma">
+                <h2 id="nombreEstudiante">Estudiante</h2>
 
-<div class="diploma-symbol">
-√
-</div>
+                <p>ha completado satisfactoriamente el curso</p>
 
-<p class="diploma-small">
-NUMERA · PLATAFORMA DE APRENDIZAJE
-</p>
+                <h2 id="nombreCurso">Curso</h2>
 
-<h1>Diploma de finalización</h1>
+                <p>con fecha de finalización</p>
 
-<p>
-Se hace constar que
-</p>
+                <strong id="fechaFinalizacion" class="diploma-date"></strong>
 
-<h2>Alex García</h2>
+                <div class="diploma-line"></div>
 
-<p>
-ha completado satisfactoriamente el curso
-</p>
+                <div class="diploma-instructor">
+                    <strong id="nombreInstructor">Instructor</strong>
+                    <p>Instructor del curso</p>
+                </div>
 
-<h2>Álgebra desde cero</h2>
+                <p>
+                    Código de certificado:
+                </p>
 
-<p>
-con fecha de finalización
-</p>
+                <span id="codigoCertificado" class="diploma-code"></span>
 
-<strong>18 Sep 2026</strong>
+            </div>
 
-<div class="diploma-line"></div>
+            <div class="diploma-actions">
 
-<p>
-María López<br>
-Instructor
-</p>
+                <button type="button" id="generarDiploma" hidden>
+                    Generar mi diploma
+                </button>
 
-</div>
+                <button type="button" id="descargarDiploma" hidden>
+                    Descargar diploma PDF
+                </button>
 
+                <button type="button" id="imprimirDiploma" hidden>
+                    Imprimir diploma
+                </button>
 
-<button class="primary-btn" onclick="window.print()">
-Imprimir / guardar diploma
-</button>
+            </div>
 
-</div>
+        </div>
 
-</main>
+    </main>
 
-<script src="js/script.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/diploma.js"></script>
 
 </body>
 </html>

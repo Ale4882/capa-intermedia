@@ -537,4 +537,29 @@ class NivelController
             ]);
         }
     }
+
+    public function nivelesPublicosPorCurso(int $idCurso): void
+{
+    try {
+        if ($idCurso <= 0) {
+            $this->respuesta(400, [
+                'exito' => false,
+                'mensaje' => 'El ID del curso no es válido.'
+            ]);
+        }
+
+        $niveles = $this->nivel->consultarPublicosPorCurso($idCurso);
+
+        $this->respuesta(200, [
+            'exito' => true,
+            'niveles' => $niveles
+        ]);
+
+    } catch (Throwable $error) {
+        $this->respuesta(400, [
+            'exito' => false,
+            'mensaje' => $error->getMessage()
+        ]);
+    }
+}
 }

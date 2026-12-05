@@ -1,220 +1,606 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis cursos | NUMERA</title>
 
-<title>Mis cursos | NUMERA</title>
+    <link rel="stylesheet" href="css/estilos.css">
 
-<link rel="stylesheet" href="css/estilos.css">
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-<aside class="sidebar">
+    <aside class="sidebar">
 
-<a href="estudiante.html" class="sidebar-logo">
-    √ <span>NUMERA</span>
-</a>
+        <a href="estudiante.html" class="sidebar-logo">
+            √ <span>NUMERA</span>
+        </a>
 
-<nav class="sidebar-nav">
+        <nav class="sidebar-nav">
 
-<a href="estudiante.html" class="sidebar-link">
-    <span class="sidebar-icon">⌂</span>
-    Inicio
-</a>
+            <a href="estudiante.html" class="sidebar-link">
+                <span class="sidebar-icon">⌂</span>
+                Inicio
+            </a>
 
-<a href="cursos-estudiante.html" class="sidebar-link">
-    <span class="sidebar-icon">▣</span>
-    Cursos
-</a>
+            <a href="cursos-estudiante.html" class="sidebar-link">
+                <span class="sidebar-icon">▣</span>
+                Cursos
+            </a>
 
-<a href="progreso-estudiante.html" class="sidebar-link">
-    <span class="sidebar-icon">◒</span>
-    Mi progreso
-</a>
+            <a href="progreso-estudiante.html" class="sidebar-link">
+                <span class="sidebar-icon">◒</span>
+                Mi progreso
+            </a>
 
-<a href="mis-cursos-estudiante.html" class="sidebar-link active">
-    <span class="sidebar-icon">🎓</span>
-    Mis cursos
-</a>
+            <a href="mis-cursos-estudiante.html" class="sidebar-link active">
+                <span class="sidebar-icon">🎓</span>
+                Mis cursos
+            </a>
 
-<a href="mensajes-estudiante.html" class="sidebar-link">
-    <span class="sidebar-icon">✉</span>
-    Mensajes
-</a>
+            <a href="mensajes-estudiante.html" class="sidebar-link">
+                <span class="sidebar-icon">✉</span>
+                Mensajes
+            </a>
 
-</nav>
+        </nav>
 
-<div class="sidebar-bottom">
+        <div class="sidebar-bottom">
 
-<a href="configuracion-estudiante.html" class="sidebar-link">
-    <span class="sidebar-icon">⚙</span>
-    Configuración
-</a>
+            <a href="configuracion-estudiante.html" class="sidebar-link">
+                <span class="sidebar-icon">⚙</span>
+                Configuración
+            </a>
 
-<a href="#" id="cerrarSesion" class="sidebar-link logout-link">
-    <span class="sidebar-icon">↪</span>
-    Cerrar sesión
-</a>
+            <a href="#" id="cerrarSesion" class="sidebar-link logout-link">
+                <span class="sidebar-icon">↪</span>
+                Cerrar sesión
+            </a>
 
-</div>
+        </div>
 
-</aside>
+    </aside>
 
 
-<main class="dashboard">
+    <main class="dashboard">
 
-<header class="dashboard-header">
+        <header class="dashboard-header">
 
-<div>
-    <p class="dashboard-welcome">Estudiante</p>
-    <h1>Mis cursos</h1>
-</div>
+            <div>
+                <p class="dashboard-welcome" id="nombreBienvenida">
+                    Estudiante
+                </p>
 
-<div class="dashboard-actions">
+                <h1>Mis cursos</h1>
+            </div>
 
-<button class="theme-button" id="themeButton">☾</button>
+            <div class="dashboard-actions">
 
-<div class="user-mini">
+                <button class="theme-button" id="themeButton">
+                    ☾
+                </button>
 
-<div class="user-avatar">A</div>
+                <div class="user-mini">
 
-<div>
-<strong>Alex</strong>
-<small>Estudiante</small>
-</div>
+                    <div class="user-avatar" id="avatarUsuario">
+                        E
+                    </div>
 
-</div>
+                    <div>
+                        <strong id="nombreUsuario">Estudiante</strong>
+                        <small>Estudiante</small>
+                    </div>
 
-</div>
+                </div>
 
-</header>
+            </div>
 
+        </header>
 
-<div class="page-title">
 
-<h1>Cursos inscritos</h1>
+        <div class="page-title">
 
-<p>
-Aquí puedes continuar los cursos que estás tomando.
-</p>
+            <h1>Cursos inscritos</h1>
 
-</div>
+            <p>
+                Aquí puedes continuar los cursos que estás tomando.
+            </p>
 
+        </div>
 
-<div class="course-grid">
 
-<article class="course-card">
+        <section class="course-grid" id="misCursosGrid">
 
-<div class="course-cover algebra-cover">∑</div>
+            <p id="misCursosEstado">
+                Cargando tus cursos...
+            </p>
 
-<div class="course-info">
+        </section>
 
-<span class="course-category">Álgebra</span>
+    </main>
 
-<h3>Álgebra desde cero</h3>
 
-<p>65% completado.</p>
+    <script src="js/script.js"></script>
 
-<div class="course-progress">
+    <script>
+    // ==========================================
+    // CONFIGURACIÓN
+    // ==========================================
 
-<div class="progress-info">
-<span>Progreso</span>
-<strong>65%</strong>
-</div>
+    const API_MIS_CURSOS =
+        "http://localhost:8081/NUMERA/backend/api";
 
-<div class="progress-bar">
-<div style="width:65%;"></div>
-</div>
+    const gridMisCursos =
+        document.getElementById("misCursosGrid");
 
-</div>
+    const estadoMisCursos =
+        document.getElementById("misCursosEstado");
 
-<button class="course-button">
-Continuar curso
-</button>
 
-</div>
+    // ==========================================
+    // PETICIONES A LA API
+    // ==========================================
 
-</article>
+    async function consultarAPI(url) {
 
+        const respuesta = await fetch(url, {
+            method: "GET",
+            credentials: "include",
+            headers: {
+                "Accept": "application/json"
+            }
+        });
 
-<article class="course-card">
+        let datos;
 
-<div class="course-cover calculus-cover">∫</div>
+        try {
+            datos = await respuesta.json();
+        } catch {
+            throw new Error(
+                "El servidor devolvió una respuesta no válida."
+            );
+        }
 
-<div class="course-info">
+        if (!respuesta.ok || datos.exito === false) {
+            throw new Error(
+                datos.mensaje || "No se pudo completar la consulta."
+            );
+        }
 
-<span class="course-category">Cálculo</span>
+        return datos;
+    }
 
-<h3>Introducción al cálculo</h3>
 
-<p>32% completado.</p>
+    // ==========================================
+    // DATOS DEL ESTUDIANTE
+    // ==========================================
 
-<div class="course-progress">
+    async function cargarDatosEstudiante() {
 
-<div class="progress-info">
-<span>Progreso</span>
-<strong>32%</strong>
-</div>
+        const datos = await consultarAPI(
+            `${API_MIS_CURSOS}/auth/sesion`
+        );
 
-<div class="progress-bar">
-<div style="width:32%;"></div>
-</div>
+        const usuario = datos.usuario || {};
 
-</div>
+        const nombre =
+            usuario.nombre_completo ||
+            usuario.nombre ||
+            usuario.nombre_usuario ||
+            "Estudiante";
 
-<button class="course-button">
-Continuar curso
-</button>
+        document.getElementById(
+            "nombreBienvenida"
+        ).textContent = `Hola, ${nombre}`;
 
-</div>
+        document.getElementById(
+            "nombreUsuario"
+        ).textContent = nombre;
 
-</article>
+        document.getElementById(
+            "avatarUsuario"
+        ).textContent = nombre
+            .trim()
+            .charAt(0)
+            .toUpperCase();
+    }
 
 
-<article class="course-card">
+    // ==========================================
+    // PROGRESO DE UN CURSO
+    // ==========================================
 
-<div class="course-cover geometry-cover">△</div>
+    async function consultarProgresoCurso(idCurso) {
 
-<div class="course-info">
+        const datos = await consultarAPI(
+            `${API_MIS_CURSOS}/estudiante/cursos/${idCurso}/progreso`
+        );
 
-<span class="course-category">Geometría</span>
+        const niveles = Array.isArray(datos.progreso)
+            ? datos.progreso
+            : [];
 
-<h3>Geometría básica</h3>
+        if (niveles.length === 0) {
+            return {
+                porcentaje: 0,
+                completado: false
+            };
+        }
 
-<p>Curso completado.</p>
+        const sumaPorcentajes = niveles.reduce(
+            (total, nivel) => {
+                return total + (
+                    Number(nivel.porcentaje) || 0
+                );
+            },
+            0
+        );
 
-<div class="course-progress">
+        const porcentaje = Math.round(
+            sumaPorcentajes / niveles.length
+        );
 
-<div class="progress-info">
-<span>Progreso</span>
-<strong>100%</strong>
-</div>
+        const completado = niveles.every(nivel => {
+            return (
+                Number(nivel.porcentaje) >= 100 ||
+                Number(nivel.completado) === 1
+            );
+        });
 
-<div class="progress-bar">
-<div style="width:100%;"></div>
-</div>
+        return {
+            porcentaje: completado ? 100 : porcentaje,
+            completado
+        };
+    }
 
-</div>
 
-<button class="course-button">
-Ver diploma
-</button>
+    // ==========================================
+    // CREAR ELEMENTOS DE LAS TARJETAS
+    // ==========================================
 
-</div>
+    function crearElemento(tag, clase, texto = "") {
 
-</article>
+        const elemento = document.createElement(tag);
 
-</div>
+        if (clase) {
+            elemento.className = clase;
+        }
 
-</main>
+        if (texto !== "") {
+            elemento.textContent = texto;
+        }
 
-<script src="js/script.js"></script>
+        return elemento;
+    }
+
+
+    function crearTarjetaCurso(curso, progreso) {
+
+        const tarjeta = crearElemento(
+            "article",
+            "course-card"
+        );
+
+        // Portada
+
+        const portada = crearElemento(
+            "div",
+            "course-cover"
+        );
+
+        if (curso.imagen) {
+
+            const imagen = document.createElement("img");
+
+            imagen.src = curso.imagen;
+            imagen.alt = curso.titulo || "Imagen del curso";
+            imagen.className = "course-image";
+
+            imagen.onerror = () => {
+                imagen.remove();
+                portada.textContent = "∑";
+            };
+
+            portada.appendChild(imagen);
+
+        } else {
+
+            portada.textContent = "∑";
+
+        }
+
+        // Información
+
+        const informacion = crearElemento(
+            "div",
+            "course-info"
+        );
+
+        const categoria = crearElemento(
+            "span",
+            "course-category",
+            curso.tipo_acceso === "nivel"
+                ? "Inscripción por nivel"
+                : "Curso completo"
+        );
+
+        const titulo = crearElemento(
+            "h3",
+            "",
+            curso.titulo || "Curso sin título"
+        );
+
+        const descripcion = crearElemento(
+            "p",
+            "",
+            curso.descripcion || "Sin descripción disponible."
+        );
+
+        const porcentaje = Number(
+            progreso.porcentaje
+        ) || 0;
+
+        const textoProgreso = crearElemento(
+            "p",
+            "",
+            progreso.completado
+                ? "Curso completado."
+                : `${porcentaje}% completado.`
+        );
+
+        // Barra de progreso
+
+        const contenedorProgreso = crearElemento(
+            "div",
+            "course-progress"
+        );
+
+        const informacionProgreso = crearElemento(
+            "div",
+            "progress-info"
+        );
+
+        const etiquetaProgreso = crearElemento(
+            "span",
+            "",
+            "Progreso"
+        );
+
+        const valorProgreso = crearElemento(
+            "strong",
+            "",
+            `${porcentaje}%`
+        );
+
+        informacionProgreso.append(
+            etiquetaProgreso,
+            valorProgreso
+        );
+
+        const barra = crearElemento(
+            "div",
+            "progress-bar"
+        );
+
+        const avance = document.createElement("div");
+
+        avance.style.width = `${Math.min(
+            100,
+            Math.max(0, porcentaje)
+        )}%`;
+
+        barra.appendChild(avance);
+
+        contenedorProgreso.append(
+            informacionProgreso,
+            barra
+        );
+
+        // Estado de inscripción
+
+        const estado = crearElemento(
+            "small",
+            "",
+            curso.estado === "completada"
+                ? "Inscripción completada"
+                : "Inscripción activa"
+        );
+
+
+        // Botón de acceso
+
+const boton = document.createElement("a");
+
+boton.className = "course-button";
+
+const cursoCompletado =
+    curso.estado === "completada" ||
+    progreso.completado;
+
+if (cursoCompletado) {
+
+    boton.textContent = "Ver diploma";
+
+    boton.href =
+        `diploma.html?id_curso=${encodeURIComponent(
+            curso.id_curso
+        )}`;
+
+} else {
+
+    boton.textContent = "Continuar curso";
+
+    boton.href =
+        `curso.html?id_curso=${encodeURIComponent(
+            curso.id_curso
+        )}`;
+
+}
+
+        informacion.append(
+            categoria,
+            titulo,
+            descripcion,
+            textoProgreso,
+            contenedorProgreso,
+            estado,
+            boton
+        );
+
+        tarjeta.append(
+            portada,
+            informacion
+        );
+
+        return tarjeta;
+    }
+
+
+    // ==========================================
+    // MOSTRAR ESTADO VACÍO
+    // ==========================================
+
+    function mostrarSinCursos() {
+
+        gridMisCursos.replaceChildren();
+
+        const contenedor = crearElemento(
+            "div",
+            "course-info"
+        );
+
+        const titulo = crearElemento(
+            "h3",
+            "",
+            "Todavía no tienes cursos inscritos."
+        );
+
+        const mensaje = crearElemento(
+            "p",
+            "",
+            "Explora nuestro catálogo y encuentra un curso para comenzar a aprender."
+        );
+
+        const boton = document.createElement("a");
+
+        boton.className = "course-button";
+        boton.href = "cursos-estudiante.html";
+        boton.textContent = "Explorar cursos";
+
+        contenedor.append(
+            titulo,
+            mensaje,
+            boton
+        );
+
+        gridMisCursos.appendChild(contenedor);
+    }
+
+
+    // ==========================================
+    // CARGAR MIS CURSOS
+    // ==========================================
+
+    async function cargarMisCursos() {
+
+        try {
+
+            // Consultar sesión
+
+            await cargarDatosEstudiante();
+
+            // Consultar inscripciones
+
+            const datos = await consultarAPI(
+                `${API_MIS_CURSOS}/estudiante/cursos`
+            );
+
+            const cursos = Array.isArray(datos.cursos)
+                ? datos.cursos
+                : [];
+
+            gridMisCursos.replaceChildren();
+
+            if (cursos.length === 0) {
+                mostrarSinCursos();
+                return;
+            }
+
+            // Crear las tarjetas y consultar su progreso
+
+            for (const curso of cursos) {
+
+                let progreso = {
+                    porcentaje: 0,
+                    completado: false
+                };
+
+                try {
+
+                    progreso = await consultarProgresoCurso(
+                        curso.id_curso
+                    );
+
+                } catch (error) {
+
+                    console.error(
+                        `No se pudo consultar el progreso del curso ${curso.id_curso}:`,
+                        error
+                    );
+
+                }
+
+                const tarjeta = crearTarjetaCurso(
+                    curso,
+                    progreso
+                );
+
+                gridMisCursos.appendChild(tarjeta);
+            }
+
+        } catch (error) {
+
+            console.error(
+                "Error al cargar Mis cursos:",
+                error
+            );
+
+            gridMisCursos.replaceChildren();
+
+            const mensaje = crearElemento(
+                "p",
+                "",
+                error.message
+            );
+
+            gridMisCursos.appendChild(mensaje);
+
+            if (
+                error.message.toLowerCase().includes("sesión") ||
+                error.message.toLowerCase().includes("iniciar sesión")
+            ) {
+                setTimeout(() => {
+                    window.location.href = "login.html";
+                }, 1800);
+            }
+        }
+    }
+
+
+    // ==========================================
+    // INICIAR PANTALLA
+    // ==========================================
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        cargarMisCursos
+    );
+
+    </script>
 
 </body>
 </html>

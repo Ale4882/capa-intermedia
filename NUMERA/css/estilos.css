@@ -3562,3 +3562,86 @@ input {
     }
 
 }
+
+/* =====================================
+   CATÁLOGO NUMERA - TARJETAS HORIZONTALES
+===================================== */
+
+.course-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    min-width: 0;
+}
+
+.course-card {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.course-cover {
+    min-width: 0;
+    min-height: 190px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.course-cover img,
+.course-image {
+    width: 100%;
+    height: 100%;
+    min-height: 190px;
+    object-fit: cover;
+}
+
+.course-info {
+    min-width: 0;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.course-info h3,
+.course-info p {
+    overflow-wrap: anywhere;
+    max-width: 100%;
+}
+
+.course-info p {
+    margin: 0;
+}
+
+.course-button {
+    margin-top: 8px;
+    max-width: 100%;
+}
+
+@media (max-width: 650px) {
+    .course-card {
+        grid-template-columns: 1fr;
+    }
+
+    .course-cover {
+        min-height: 130px;
+        max-height: 150px;
+    }
+
+    .course-cover img,
+    .course-image {
+        min-height: 130px;
+        max-height: 150px;
+    }
+
+    .course-info {
+        padding: 18px;
+    }
+}

@@ -71,6 +71,16 @@ class Inscripcion
         );
     }
 
+    public function marcarContenidoCompletado(
+        int $idUsuario,
+        int $idContenido
+    ): array {
+        return $this->ejecutar(
+            'SP_MarcarContenidoCompletado',
+            [$idUsuario, $idContenido]
+        );
+    }
+
     public function actualizarProgreso(
         int $idUsuario,
         int $idNivel,
@@ -86,6 +96,31 @@ class Inscripcion
     {
         return $this->ejecutar(
             'SP_ConsultarProgresoCurso',
+            [$idUsuario, $idCurso]
+        );
+    }
+
+    // ======================================
+    // DIPLOMAS
+    // ======================================
+
+    public function generarDiploma(
+        int $idUsuario,
+        int $idCurso,
+        string $codigo
+    ): array {
+        return $this->ejecutar(
+            'SP_GenerarDiploma',
+            [$idUsuario, $idCurso, $codigo]
+        );
+    }
+
+    public function consultarDiploma(
+        int $idUsuario,
+        int $idCurso
+    ): array {
+        return $this->ejecutar(
+            'SP_ConsultarDiploma',
             [$idUsuario, $idCurso]
         );
     }

@@ -1,225 +1,490 @@
+
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso | NUMERA</title>
 
-<title>Curso | NUMERA</title>
+    <link rel="stylesheet" href="css/estilos.css">
 
-<link rel="stylesheet" href="css/estilos.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ESTRUCTURA GENERAL */
+
+        .course-page {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .course-intro {
+            margin-bottom: 28px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 18px;
+            color: var(--text-color);
+            text-decoration: none;
+            opacity: .75;
+        }
+
+        .back-link:hover {
+            opacity: 1;
+        }
+
+        .course-intro h2 {
+            margin-bottom: 8px;
+        }
+
+        .course-intro p {
+            margin: 0;
+        }
+
+        /* PROGRESO */
+
+        .course-progress-panel {
+            padding: 22px;
+            margin-bottom: 28px;
+            border-radius: 14px;
+            background: var(--card-bg, #fff);
+            border: 1px solid var(--border-color, #e5e5e5);
+        }
+
+        .course-progress-panel .progress-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .course-progress-panel .progress-bar {
+            margin-top: 12px;
+        }
+
+        /* DISTRIBUCIÓN */
+
+        .lesson-layout {
+            display: grid;
+            grid-template-columns: minmax(220px, 270px) minmax(0, 1fr);
+            gap: 25px;
+            align-items: start;
+        }
+
+        .lesson-sidebar {
+            padding: 22px;
+            border-radius: 14px;
+            background: var(--card-bg, #fff);
+            border: 1px solid var(--border-color, #e5e5e5);
+        }
+
+        .lesson-sidebar h2 {
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        .level-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .level-button {
+            width: 100%;
+            padding: 14px;
+            text-align: left;
+            border: 1px solid var(--border-color, #ddd);
+            border-radius: 10px;
+            background: transparent;
+            color: inherit;
+            font-family: inherit;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .level-button:hover,
+        .level-button.active {
+            border-color: var(--primary-color, #7257d9);
+            background: rgba(114, 87, 217, .09);
+        }
+
+        .level-button strong {
+            display: block;
+            font-size: .9rem;
+        }
+
+        .level-button small {
+            display: block;
+            margin-top: 7px;
+            opacity: .7;
+        }
+
+        /* CONTENIDOS */
+
+        .lesson-content {
+            min-width: 0;
+        }
+
+        .level-heading {
+            margin-bottom: 20px;
+        }
+
+        .level-heading h2 {
+            margin: 0 0 8px;
+        }
+
+        .level-heading p {
+            margin: 0;
+            opacity: .75;
+        }
+
+        .content-item {
+            padding: 24px;
+            margin-bottom: 20px;
+            border-radius: 14px;
+            background: var(--card-bg, #fff);
+            border: 1px solid var(--border-color, #e5e5e5);
+        }
+
+        .content-type {
+            display: inline-block;
+            margin-bottom: 12px;
+            font-family: 'Space Mono', monospace;
+            font-size: .75rem;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            opacity: .7;
+        }
+
+        .content-item h3 {
+            margin: 0 0 10px;
+        }
+
+        .content-item p {
+            line-height: 1.6;
+        }
+
+        .content-video {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            margin-top: 18px;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #111;
+        }
+
+        .content-video iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .resource-link {
+            display: inline-block;
+            margin-top: 14px;
+            color: var(--primary-color, #7257d9);
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .complete-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 9px;
+            background: var(--primary-color, #7257d9);
+            color: white;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .complete-button:hover:not(:disabled) {
+            opacity: .85;
+            transform: translateY(-1px);
+        }
+
+        .complete-button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .page-message {
+            padding: 18px;
+            border-radius: 12px;
+            background: var(--card-bg, #fff);
+            border: 1px solid var(--border-color, #e5e5e5);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .lesson-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .lesson-sidebar {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .content-item {
+                padding: 17px;
+            }
+
+            .course-progress-panel {
+                padding: 17px;
+            }
+
+            .course-progress-panel .progress-info {
+                align-items: flex-start;
+            }
+        }
+        .diploma-access {
+    padding: 22px;
+    margin-bottom: 28px;
+    border-radius: 14px;
+    background: var(--card-bg, #fff);
+    border: 1px solid var(--border-color, #e5e5e5);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.diploma-access[hidden] {
+    display: none;
+}
+
+.diploma-access h2 {
+    margin: 0 0 8px;
+}
+
+.diploma-access p {
+    margin: 0;
+    opacity: .75;
+}
+
+.diploma-access .complete-button {
+    margin-top: 0;
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .diploma-access {
+        align-items: flex-start;
+    }
+}
+    </style>
 </head>
 
 <body>
 
-<aside class="sidebar">
+    <!-- MENÚ LATERAL -->
 
-<a href="estudiante.html" class="sidebar-logo">
-√ <span>NUMERA</span>
-</a>
+    <aside class="sidebar">
 
-<nav class="sidebar-nav">
+        <a href="estudiante.html" class="sidebar-logo">
+            √ <span>NUMERA</span>
+        </a>
 
-<a href="estudiante.html" class="sidebar-link">
-<span class="sidebar-icon">⌂</span>
-Inicio
-</a>
+        <nav class="sidebar-nav">
 
-<a href="cursos.html" class="sidebar-link">
-<span class="sidebar-icon">▣</span>
-Cursos
-</a>
+            <a href="estudiante.html" class="sidebar-link">
+                <span class="sidebar-icon">⌂</span>
+                Inicio
+            </a>
 
-<a href="progreso.html" class="sidebar-link">
-<span class="sidebar-icon">◐</span>
-Mi progreso
-</a>
+            <a href="cursos-estudiante.html" class="sidebar-link">
+                <span class="sidebar-icon">▣</span>
+                Cursos
+            </a>
 
-<a href="mis-cursos.html" class="sidebar-link active">
-<span class="sidebar-icon">🎓</span>
-Mis cursos
-</a>
+            <a href="progreso-estudiante.html" class="sidebar-link">
+                <span class="sidebar-icon">◒</span>
+                Mi progreso
+            </a>
 
-<a href="mensajes.html" class="sidebar-link">
-<span class="sidebar-icon">✉</span>
-Mensajes
-</a>
+            <a href="mis-cursos-estudiante.html" class="sidebar-link active">
+                <span class="sidebar-icon">🎓</span>
+                Mis cursos
+            </a>
 
-</nav>
+            <a href="mensajes-estudiante.html" class="sidebar-link">
+                <span class="sidebar-icon">✉</span>
+                Mensajes
+            </a>
 
-<div class="sidebar-bottom">
+        </nav>
 
-<a href="estudiante-configuracion.html" class="sidebar-link">
-<span class="sidebar-icon">⚙</span>
-Configuración
-</a>
+        <div class="sidebar-bottom">
 
-<a href="#" id="cerrarSesion" class="sidebar-link logout-link">
-<span class="sidebar-icon">↪</span>
-Cerrar sesión
-</a>
+            <a href="configuracion-estudiante.html" class="sidebar-link">
+                <span class="sidebar-icon">⚙</span>
+                Configuración
+            </a>
 
-</div>
+            <a href="#" id="cerrarSesion" class="sidebar-link logout-link">
+                <span class="sidebar-icon">↪</span>
+                Cerrar sesión
+            </a>
 
-</aside>
+        </div>
 
+    </aside>
 
-<main class="dashboard">
 
-<header class="dashboard-header">
+    <!-- CONTENIDO PRINCIPAL -->
 
-<div>
+    <main class="dashboard">
 
-<p class="dashboard-welcome">Mi curso</p>
+        <!-- BARRA SUPERIOR -->
 
-<h1>Álgebra desde cero</h1>
+        <header class="dashboard-header">
 
-</div>
+            <div>
+                <p class="dashboard-welcome">Tu espacio de aprendizaje</p>
+                <h1>Mis cursos <span>📚</span></h1>
+            </div>
 
-<div class="dashboard-actions">
+            <div class="dashboard-actions">
 
-<button class="theme-button" id="themeButton">☾</button>
+                <button class="theme-button" id="themeButton" title="Cambiar tema">
+                    ☾
+                </button>
 
-<div class="user-mini">
+                <div class="user-mini">
 
-<div class="user-avatar">A</div>
+                    <div class="user-avatar" id="avatarEstudiante">
+                        E
+                    </div>
 
-<div>
-<strong>Alex</strong>
-<small>Estudiante</small>
-</div>
+                    <div>
+                        <strong id="nombreMini"></strong>
+                        <small>Estudiante</small>
+                    </div>
 
-</div>
+                </div>
 
-</div>
+            </div>
 
-</header>
+        </header>
 
 
-<div class="course-learning">
+        <!-- PÁGINA DEL CURSO -->
 
-<aside class="content-card lesson-sidebar">
+        <div class="course-page">
 
-<h2>Contenido</h2>
+            <section class="course-intro">
 
-<p>Nivel 1 · Fundamentos</p>
+                <a href="mis-cursos-estudiante.html" class="back-link">
+                    ← Volver a mis cursos
+                </a>
 
-<a class="lesson active">
-✓ Introducción al álgebra
-</a>
+                <h2 id="courseTitle">Contenido del curso</h2>
 
-<a class="lesson">
-Variables y expresiones
-</a>
+                <p id="courseDescription">
+                    Continúa aprendiendo y consulta los materiales de cada nivel.
+                </p>
 
-<a class="lesson">
-Operaciones algebraicas
-</a>
+            </section>
 
 
-<p>Nivel 2 · Expresiones</p>
+            <!-- PROGRESO DEL NIVEL -->
 
-<a class="lesson">
-Términos algebraicos
-</a>
+            <section class="course-progress-panel">
 
-<a class="lesson">
-Simplificación
-</a>
+                <div class="progress-info">
+                    <span id="progressTitle">Progreso del nivel</span>
+                    <strong id="progressText">0%</strong>
+                </div>
 
-<a class="lesson">
-Ejercicios
-</a>
+                <div
+                    class="progress-bar"
+                    id="progressTrack"
+                    role="progressbar"
+                    aria-label="Progreso del nivel"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0"
+                >
+                    <div
+                        id="progressFill"
+                        style="width: 0%;"
+                    ></div>
+                </div>
 
-</aside>
+            </section>
 
 
-<section class="lesson-content">
+            <!-- ACCESO AL DIPLOMA -->
 
-<div class="video-player">
+<section id="diplomaAccess" class="diploma-access" hidden>
 
-▶
+    <div>
+        <h2>¡Felicidades! 🎓</h2>
+        <p>Has completado todos los niveles de este curso.</p>
+    </div>
 
-<br>
-
-Video de introducción / lección
-
-</div>
-
-
-<div class="content-card">
-
-<span class="course-category">
-NIVEL 1 · LECCIÓN 1
-</span>
-
-<h1>Introducción al álgebra</h1>
-
-<p>
-
-En esta lección aprenderás qué es el álgebra,
-cómo se utilizan las variables y cómo representar
-diferentes expresiones matemáticas.
-
-</p>
-
-
-<h2>Material de la lección</h2>
-
-
-<div class="content-card media-item">
-
-<strong>📄 Guía de ejercicios</strong>
-
-<p>
-Material complementario en formato PDF.
-</p>
-
-<button class="secondary-btn">
-Abrir PDF
-</button>
-
-</div>
-
-
-<div class="content-card media-item">
-
-<strong>🔗 Recurso externo</strong>
-
-<p>
-Material adicional para practicar.
-</p>
-
-<button class="secondary-btn">
-Visitar URL
-</button>
-
-</div>
-
-
-<div class="lesson-actions">
-
-<button class="secondary-btn">
-← Lección anterior
-</button>
-
-<button class="primary-btn">
-Marcar como completada →
-</button>
-
-</div>
-
-</div>
+    <a id="diplomaLink" href="#" class="complete-button">
+        Ver mi diploma
+    </a>
 
 </section>
 
-</div>
 
-</main>
+            <!-- NIVELES Y CONTENIDOS -->
 
-<script src="js/script.js"></script>
+            <div class="lesson-layout">
+
+                <aside class="lesson-sidebar">
+
+                    <h2>Contenido del curso</h2>
+
+                    <div id="levelList" class="level-list">
+                        <p>Cargando niveles...</p>
+                    </div>
+
+                </aside>
+
+
+                <section class="lesson-content">
+
+                    <div id="levelHeader" class="level-heading">
+                        <h2>Selecciona un nivel</h2>
+                    </div>
+
+                    <div id="contentList">
+                        <p class="page-message">
+                            Cargando contenidos...
+                        </p>
+                    </div>
+
+                    <p id="pageMessage" class="page-message" hidden></p>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <script src="js/script.js"></script>
+    <script src="js/progreso-contenidos.js"></script>
 
 </body>
 </html>
