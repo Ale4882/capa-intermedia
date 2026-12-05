@@ -1,248 +1,178 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categorías | NUMERA</title>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/estilos.css">
 
-<title>Categorías | NUMERA</title>
-
-<link rel="stylesheet" href="css/estilos.css">
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 </head>
 
-<body>
+<body data-rol="administrador">
 
-<aside class="sidebar">
-
-<a href="admin.html" class="sidebar-logo">
-√ <span>NUMERA</span>
-</a>
-
-<nav class="sidebar-nav">
-
-<a href="admin.html" class="sidebar-link">
-<span class="sidebar-icon">⌂</span>
-Inicio
-</a>
-
-<a href="usuarios-admin.html" class="sidebar-link">
-<span class="sidebar-icon">👥</span>
-Usuarios
-</a>
-
-<a href="cursos-admin.html" class="sidebar-link">
-<span class="sidebar-icon">▣</span>
-Cursos
-</a>
-
-<a href="categorias-admin.html" class="sidebar-link active">
-<span class="sidebar-icon">🏷</span>
-Categorías
-</a>
-
-<a href="reportes-admin.html" class="sidebar-link">
-<span class="sidebar-icon">▥</span>
-Reportes
-</a>
-
-<a href="mensajes-admin.html" class="sidebar-link">
-<span class="sidebar-icon">✉</span>
-Soporte / Mensajes
-</a>
-
-</nav>
-
-<div class="sidebar-bottom">
-
-<a href="configuracion-admin.html" class="sidebar-link">
-<span class="sidebar-icon">⚙</span>
-Configuración
-</a>
-
-<a href="#" id="cerrarSesion" class="sidebar-link logout-link">
-<span class="sidebar-icon">↪</span>
-Cerrar sesión
-</a>
-
-</div>
-
-</aside>
-
-
-<main class="dashboard">
-
-<header class="dashboard-header">
-
-<div>
-<p class="dashboard-welcome">Administración</p>
-<h1>Categorías</h1>
-</div>
-
-<div class="dashboard-actions">
-
-<button class="theme-button" id="themeButton">☾</button>
-
-<div class="user-mini">
-
-<div class="user-avatar">A</div>
-
-<div>
-<strong>Administrador</strong>
-<small>Administrador</small>
-</div>
-
-</div>
-
-</div>
-
-</header>
-
-
-<div class="page-title">
-
-<h1>Categorías de cursos</h1>
-
-<p>Administra las categorías disponibles en el portal.</p>
-
-</div>
-
-
-<div class="content-card">
-
-<h2>Nueva categoría</h2>
-
-<div class="filter-bar">
-
-<input type="text" placeholder="Nombre de categoría">
-
-<button>Agregar</button>
-
-</div>
-
-</div>
-
-
-<div class="admin-list">
-
-    <div class="admin-list-item">
-
-        <div class="category-card">
-            <span>∑</span>
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <a href="admin.html">√ NUMERA</a>
         </div>
 
-        <div>
-            <strong>Álgebra</strong>
-            <small>12 cursos</small>
+        <nav class="sidebar-nav">
+            <a href="admin.html" class="sidebar-link">
+                <span class="sidebar-icon">⌂</span>
+                <span>Inicio</span>
+            </a>
+
+            <a href="usuarios-admin.html" class="sidebar-link">
+                <span class="sidebar-icon">♙</span>
+                <span>Usuarios</span>
+            </a>
+
+            <a href="cursos-admin.html" class="sidebar-link">
+                <span class="sidebar-icon">▤</span>
+                <span>Cursos</span>
+            </a>
+
+            <a href="categorias-admin.html" class="sidebar-link active">
+                <span class="sidebar-icon">▦</span>
+                <span>Categorías</span>
+            </a>
+
+            <a href="reportes-admin.html" class="sidebar-link">
+                <span class="sidebar-icon">▥</span>
+                <span>Reportes</span>
+            </a>
+
+            <a href="mensajes-admin.html" class="sidebar-link">
+                <span class="sidebar-icon">✉</span>
+                <span>Mensajes</span>
+            </a>
+
+            <a href="configuracion-admin.html" class="sidebar-link">
+                <span class="sidebar-icon">⚙</span>
+                <span>Configuración</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#" id="cerrarSesion" class="sidebar-link">
+                <span class="sidebar-icon">↪</span>
+                <span>Cerrar sesión</span>
+            </a>
         </div>
+    </aside>
 
-        <div class="admin-list-actions">
-            <button>Editar</button>
-            <button>Desactivar</button>
-        </div>
+    <main class="dashboard">
 
-    </div>
+        <header class="dashboard-header">
+            <div>
+                <h1 class="page-title">Categorías</h1>
+                <p>Administra las categorías de los cursos de NUMERA.</p>
+            </div>
 
+            <div class="dashboard-actions">
+                <button type="button" class="theme-button" id="themeButton" aria-label="Cambiar tema">
+                    ☾
+                </button>
 
-    <div class="admin-list-item">
+                <div class="user-mini">
+                    <div class="user-avatar" id="avatarUsuario">A</div>
+                    <span id="nombreMini">Administrador</span>
+                </div>
+            </div>
+        </header>
 
-        <div class="category-card">
-            <span>∫</span>
-        </div>
+        <section class="dashboard-section">
+            <div class="section-heading">
+                <div>
+                    <h2 id="tituloFormularioCategoria">Agregar categoría</h2>
+                    <p>Crea una categoría para organizar los cursos.</p>
+                </div>
+            </div>
 
-        <div>
-            <strong>Cálculo</strong>
-            <small>9 cursos</small>
-        </div>
+            <div class="content-card">
+                <form id="formCategoria">
 
-        <div class="admin-list-actions">
-            <button>Editar</button>
-            <button>Desactivar</button>
-        </div>
+                    <input type="hidden" id="categoriaId" value="">
 
-    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nombreCategoria">Nombre de la categoría</label>
+                            <input
+                                type="text"
+                                id="nombreCategoria"
+                                name="nombre"
+                                maxlength="80"
+                                placeholder="Ej. Álgebra"
+                                required
+                            >
+                        </div>
 
+                        <div class="form-group">
+                            <label for="descripcionCategoria">Descripción</label>
+                            <textarea
+                                id="descripcionCategoria"
+                                name="descripcion"
+                                maxlength="255"
+                                rows="3"
+                                placeholder="Describe brevemente esta categoría..."
+                            ></textarea>
+                        </div>
+                    </div>
 
-    <div class="admin-list-item">
+                    <div class="dashboard-actions">
+                        <button type="submit" class="primary-btn" id="btnGuardarCategoria">
+                            Agregar categoría
+                        </button>
 
-        <div class="category-card">
-            <span>△</span>
-        </div>
+                        <button type="button" class="secondary-btn" id="btnCancelarCategoria" hidden>
+                            Cancelar edición
+                        </button>
+                    </div>
 
-        <div>
-            <strong>Geometría</strong>
-            <small>8 cursos</small>
-        </div>
+                    <p id="mensajeCategoria" role="status" aria-live="polite"></p>
 
-        <div class="admin-list-actions">
-            <button>Editar</button>
-            <button>Desactivar</button>
-        </div>
+                </form>
+            </div>
+        </section>
 
-    </div>
+        <section class="dashboard-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Categorías registradas</h2>
+                    <p>Consulta y administra las categorías existentes.</p>
+                </div>
+            </div>
 
+            <div class="content-card">
+                <div class="filter-bar">
+                    <input
+                        type="search"
+                        id="buscarCategoria"
+                        placeholder="Buscar categoría..."
+                        aria-label="Buscar categoría"
+                    >
 
-    <div class="admin-list-item">
+                    <select id="filtroEstadoCategoria" aria-label="Filtrar por estado">
+                        <option value="todas">Todas las categorías</option>
+                        <option value="activas">Activas</option>
+                        <option value="inactivas">Inactivas</option>
+                    </select>
+                </div>
 
-        <div class="category-card">
-            <span>θ</span>
-        </div>
+                <div class="admin-list" id="listaCategorias">
+                    <p>Cargando categorías...</p>
+                </div>
+            </div>
+        </section>
 
-        <div>
-            <strong>Trigonometría</strong>
-            <small>10 cursos</small>
-        </div>
+    </main>
 
-        <div class="admin-list-actions">
-            <button>Editar</button>
-            <button>Desactivar</button>
-        </div>
-
-    </div>
-
-
-    <div class="admin-list-item">
-
-        <div class="category-card">
-            <span>σ</span>
-        </div>
-
-        <div>
-            <strong>Estadística</strong>
-            <small>7 cursos</small>
-        </div>
-
-        <div class="admin-list-actions">
-            <button>Editar</button>
-            <button>Desactivar</button>
-        </div>
-
-    </div>
-
-
-    <div class="admin-list-item">
-
-        <div class="category-card">
-            <span>F</span>
-        </div>
-
-        <div>
-            <strong>Física</strong>
-            <small>6 cursos</small>
-        </div>
-
-        <div class="admin-list-actions">
-            <button>Editar</button>
-            <button>Desactivar</button>
-        </div>
-
-    </div>
-
-</div>
-
-</main>
-
-<script src="js/script.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/panel.js"></script>
+    <script src="js/admin.js"></script>
 
 </body>
 </html>

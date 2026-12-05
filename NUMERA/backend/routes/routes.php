@@ -7,6 +7,9 @@ require_once __DIR__ . '/../controllers/HealthController.php';
 require_once __DIR__ . '/../controllers/AuthController.php';
 require_once __DIR__ . '/../controllers/CursoController.php';
 
+require_once __DIR__ . '/../models/Profesor.php';
+require_once __DIR__ . '/../controllers/ProfesorController.php';
+
 require_once __DIR__ . '/../models/Curso.php';
 
 require_once __DIR__ . '/../core/Request.php';
@@ -27,6 +30,9 @@ require_once __DIR__ . '/../controllers/CompraController.php';
 require_once __DIR__ . '/../models/Mensaje.php';
 require_once __DIR__ . '/../controllers/MensajeController.php';
 
+require_once __DIR__ . '/../models/Administrador.php';
+require_once __DIR__ . '/../controllers/AdministradorController.php';
+
 // ======================================
 // CONEXIÓN E INYECCIÓN DE DEPENDENCIAS
 // ======================================
@@ -39,6 +45,9 @@ $authController = new AuthController();
 $cursoModel = new Curso($db);
 $cursoController = new CursoController($cursoModel);
 
+$profesorModel = new Profesor($db);
+$profesorController = new ProfesorController($profesorModel);
+
 $nivelModel = new Nivel($db);
 $nivelController = new NivelController($nivelModel);
 
@@ -50,6 +59,9 @@ $stripeService = new StripeService();
 
 $mensajeModel = new Mensaje($db);
 $mensajeController = new MensajeController($mensajeModel);
+
+$adminModel = new Administrador($db);
+$adminController = new AdministradorController($adminModel);
 
 $compraController = new CompraController(
     $compraModel,
@@ -183,6 +195,26 @@ $router->patch(
 $router->delete(
     '/cursos/{id}',
     $proteger($rolesGestionCursos, [$cursoController, 'eliminar'])
+);
+
+
+// ======================================
+// DASHBOARD Y REPORTES DEL PROFESOR
+// ======================================
+
+$router->get(
+    '/profesor/resumen',
+    $proteger(['instructor'], [$profesorController, 'resumen'])
+);
+
+$router->get(
+    '/profesor/actividad',
+    $proteger(['instructor'], [$profesorController, 'actividad'])
+);
+
+$router->get(
+    '/profesor/reportes',
+    $proteger(['instructor'], [$profesorController, 'reportes'])
 );
 
 // ======================================
@@ -445,4 +477,52 @@ $router->patch(
         ['instructor'],
         [$mensajeController, 'marcarLeido']
     )
+);
+
+
+// ======================================
+// MÓDULO DE ADMINISTRACIÓN
+// ======================================
+
+// Dashboard administrativo
+$router->get(
+    '/admin/resumen',
+    $proteger(['administrador'], [$adminController, 'resumen'])
+);
+
+// Categorías
+$router->get(
+    '/admin/categorias',
+    $proteger(['administrador'], [$adminController, 'listarCategorias'])
+);
+
+$router->post(
+    '/admin/categorias',
+    $proteger(['administrador'], [$adminController, 'crearCategoria'])
+);
+
+$router->put(
+    '/admin/categorias/{id}',
+    $proteger(['administrador'], [$adminController, 'modificarCategoria'])
+);
+
+$router->patch(
+    '/admin/categorias/{id}/estado',
+    $proteger(['administrador'], [$adminController, 'cambiarEstadoCategoria'])
+);
+
+// Usuarios
+$router->get(
+    '/admin/usuarios',
+    $proteger(['administrador'], [$adminController, 'listarUsuarios'])
+);
+
+$router->patch(
+    '/admin/usuarios/{id}/bloqueo',
+    $proteger(['administrador'], [$adminController, 'cambiarBloqueoUsuario'])
+);
+
+$router->patch(
+    '/admin/usuarios/{id}/estado',
+    $proteger(['administrador'], [$adminController, 'cambiarEstadoUsuario'])
 );

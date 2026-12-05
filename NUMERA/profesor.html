@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -16,7 +17,7 @@
 
 </head>
 
-<body data-rol="instructor"></body>
+<body data-rol="instructor">
 
     <!-- =====================================
          SIDEBAR PROFESOR
@@ -27,7 +28,6 @@
         <a href="profesor.html" class="sidebar-logo">
             √ <span>NUMERA</span>
         </a>
-
 
         <nav class="sidebar-nav">
 
@@ -57,7 +57,6 @@
             </a>
 
         </nav>
-
 
         <div class="sidebar-bottom">
 
@@ -94,22 +93,20 @@
 
             </div>
 
-
             <div class="dashboard-actions">
 
                 <button class="theme-button" id="themeButton">
                     ☾
                 </button>
 
-
                 <div class="user-mini">
 
                     <div class="user-avatar" id="avatarUsuario">P</div>
 
-<div>
-    <strong id="nombreMini">Profesor</strong>
-    <small>Profesor</small>
-</div>
+                    <div>
+                        <strong id="nombreMini">Profesor</strong>
+                        <small>Profesor</small>
+                    </div>
 
                 </div>
 
@@ -136,9 +133,7 @@
                         Mis cursos
                     </small>
 
-                    <strong>
-                        8
-                    </strong>
+                    <strong id="totalCursos">0</strong>
 
                 </div>
 
@@ -157,9 +152,7 @@
                         Estudiantes
                     </small>
 
-                    <strong>
-                        247
-                    </strong>
+                    <strong id="totalEstudiantes">0</strong>
 
                 </div>
 
@@ -178,9 +171,7 @@
                         Calificación promedio
                     </small>
 
-                    <strong>
-                        4.8
-                    </strong>
+                    <strong id="calificacionPromedio">0.0</strong>
 
                 </div>
 
@@ -199,9 +190,7 @@
                         Ingresos
                     </small>
 
-                    <strong>
-                        $8,420
-                    </strong>
+                    <strong id="ingresosTotales">$0.00</strong>
 
                 </div>
 
@@ -228,136 +217,17 @@
 
                 </div>
 
-                <a href="#">
+                <a href="cursos-profesor.html">
                     Ver todos
                 </a>
 
             </div>
 
+            <div class="course-grid" id="listaCursosProfesor">
 
-            <div class="course-grid">
-
-                <article class="course-card">
-
-                    <div class="course-cover algebra-cover">
-                        ∑
-                    </div>
-
-                    <div class="course-info">
-
-                        <span class="course-category">
-                            Álgebra
-                        </span>
-
-                        <h3>
-                            Álgebra desde cero
-                        </h3>
-
-                        <p>
-                            Curso introductorio de álgebra.
-                        </p>
-
-                        <div class="teacher-course-data">
-
-                            <span>
-                                👥 86 estudiantes
-                            </span>
-
-                            <span>
-                                ★ 4.9
-                            </span>
-
-                        </div>
-
-                        <button class="course-button">
-                            Administrar curso
-                        </button>
-
-                    </div>
-
-                </article>
-
-
-                <article class="course-card">
-
-                    <div class="course-cover calculus-cover">
-                        ∫
-                    </div>
-
-                    <div class="course-info">
-
-                        <span class="course-category">
-                            Cálculo
-                        </span>
-
-                        <h3>
-                            Cálculo diferencial
-                        </h3>
-
-                        <p>
-                            Conceptos fundamentales de derivadas.
-                        </p>
-
-                        <div class="teacher-course-data">
-
-                            <span>
-                                👥 54 estudiantes
-                            </span>
-
-                            <span>
-                                ★ 4.7
-                            </span>
-
-                        </div>
-
-                        <button class="course-button">
-                            Administrar curso
-                        </button>
-
-                    </div>
-
-                </article>
-
-
-                <article class="course-card">
-
-                    <div class="course-cover geometry-cover">
-                        △
-                    </div>
-
-                    <div class="course-info">
-
-                        <span class="course-category">
-                            Geometría
-                        </span>
-
-                        <h3>
-                            Geometría analítica
-                        </h3>
-
-                        <p>
-                            Coordenadas, rectas y circunferencias.
-                        </p>
-
-                        <div class="teacher-course-data">
-
-                            <span>
-                                👥 107 estudiantes
-                            </span>
-
-                            <span>
-                                ★ 4.8
-                            </span>
-
-                        </div>
-
-                        <button class="course-button">
-                            Administrar curso
-                        </button>
-
-                    </div>
-
-                </article>
+                <p>
+                    Cargando tus cursos...
+                </p>
 
             </div>
 
@@ -365,7 +235,7 @@
 
 
         <!-- =====================================
-             ACTIVIDAD
+             ACTIVIDAD RECIENTE
         ====================================== -->
 
         <section class="dashboard-section">
@@ -384,93 +254,26 @@
 
             </div>
 
+            <div class="activity-list" id="listaActividadProfesor">
 
-            <div class="activity-list">
-
-                <div class="activity-item">
-
-                    <span class="activity-icon">
-                        👤
-                    </span>
-
-                    <div>
-
-                        <strong>
-                            Nuevo estudiante inscrito
-                        </strong>
-
-                        <p>
-                            Un estudiante se inscribió en Álgebra desde cero.
-                        </p>
-
-                    </div>
-
-                    <small>
-                        Hace 10 min
-                    </small>
-
-                </div>
-
-
-                <div class="activity-item">
-
-                    <span class="activity-icon">
-                        ★
-                    </span>
-
-                    <div>
-
-                        <strong>
-                            Nueva calificación
-                        </strong>
-
-                        <p>
-                            Tu curso recibió una calificación de 5 estrellas.
-                        </p>
-
-                    </div>
-
-                    <small>
-                        Hace 2 h
-                    </small>
-
-                </div>
-
-
-                <div class="activity-item">
-
-                    <span class="activity-icon">
-                        💬
-                    </span>
-
-                    <div>
-
-                        <strong>
-                            Nuevo mensaje
-                        </strong>
-
-                        <p>
-                            Tienes un nuevo mensaje de un estudiante.
-                        </p>
-
-                    </div>
-
-                    <small>
-                        Ayer
-                    </small>
-
-                </div>
+                <p>
+                    Cargando actividad reciente...
+                </p>
 
             </div>
 
         </section>
 
-
     </main>
 
 
-   <script src="js/script.js"></script>
-   <script src="js/panel.js"></script>
+    <!-- =====================================
+         SCRIPTS
+    ====================================== -->
+
+    <script src="js/script.js"></script>
+    <script src="js/panel.js"></script>
+    <script src="js/profesor.js"></script>
 
 </body>
 </html>

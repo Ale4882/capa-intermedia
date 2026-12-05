@@ -1,7 +1,6 @@
-
 document.addEventListener("DOMContentLoaded", async () => {
-
     const rolEsperado = document.body.dataset.rol;
+
     const destinos = {
         estudiante: "estudiante.html",
         instructor: "profesor.html",
@@ -35,49 +34,20 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         const nombreUsuario = document.getElementById("nombreUsuario");
         const nombreMini = document.getElementById("nombreMini");
-        const avatar = document.getElementById("avatarUsuario");
+        const avatarUsuario = document.getElementById("avatarUsuario");
 
         if (nombreUsuario) nombreUsuario.textContent = nombre;
         if (nombreMini) nombreMini.textContent = nombre;
 
-        if (avatar) {
-            avatar.textContent = nombre.charAt(0).toUpperCase();
+        if (avatarUsuario) {
+            avatarUsuario.textContent = nombre.charAt(0).toUpperCase();
         }
+
+        // Se usa para impedir que el administrador se bloquee a sí mismo.
+        window.usuarioAdminId = Number(usuario.id_usuario);
 
     } catch (error) {
-        console.error("Error al consultar sesión:", error);
+        console.error("Error al validar la sesión:", error);
         window.location.href = "login.html";
     }
-
 });
-
-// Cerrar sesión
-const cerrarSesion = document.getElementById("cerrarSesion");
-
-if (cerrarSesion) {
-    cerrarSesion.addEventListener("click", async (event) => {
-        event.preventDefault();
-
-        try {
-            const respuesta = await fetch(
-                "http://localhost:8081/NUMERA/backend/api/auth/logout",
-                {
-                    method: "POST",
-                    credentials: "include"
-                }
-            );
-
-            const datos = await respuesta.json();
-
-            if (respuesta.ok && datos.exito) {
-                window.location.href = "login.html";
-            } else {
-                alert(datos.mensaje || "No se pudo cerrar la sesión.");
-            }
-
-        } catch (error) {
-            console.error(error);
-            alert("No se pudo conectar con el servidor.");
-        }
-    });
-}

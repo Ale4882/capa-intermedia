@@ -1,196 +1,138 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios | NUMERA</title>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/estilos.css">
 
-<title>Usuarios | NUMERA</title>
-
-<link rel="stylesheet" href="css/estilos.css">
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 </head>
 
-<body>
+<body data-rol="administrador">
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <a href="admin.html">√ NUMERA</a>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="admin.html" class="sidebar-link">
+                <span class="sidebar-icon">⌂</span>
+                <span>Inicio</span>
+            </a>
+
+            <a href="usuarios-admin.html" class="sidebar-link active">
+                <span class="sidebar-icon">♙</span>
+                <span>Usuarios</span>
+            </a>
+
+            <a href="cursos-admin.html" class="sidebar-link">
+                <span class="sidebar-icon">▤</span>
+                <span>Cursos</span>
+            </a>
+
+            <a href="categorias-admin.html" class="sidebar-link">
+                <span class="sidebar-icon">▦</span>
+                <span>Categorías</span>
+            </a>
+
+            <a href="reportes-admin.html" class="sidebar-link">
+                <span class="sidebar-icon">▥</span>
+                <span>Reportes</span>
+            </a>
+
+            <a href="mensajes-admin.html" class="sidebar-link">
+                <span class="sidebar-icon">✉</span>
+                <span>Mensajes</span>
+            </a>
+
+            <a href="configuracion-admin.html" class="sidebar-link">
+                <span class="sidebar-icon">⚙</span>
+                <span>Configuración</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#" id="cerrarSesion" class="sidebar-link">
+                <span class="sidebar-icon">↪</span>
+                <span>Cerrar sesión</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="dashboard">
+
+        <header class="dashboard-header">
+            <div>
+                <h1 class="page-title">Usuarios</h1>
+                <p>Consulta las cuentas registradas y administra sus accesos.</p>
+            </div>
+
+            <div class="dashboard-actions">
+                <button type="button" class="theme-button" id="themeButton" aria-label="Cambiar tema">
+                    ☾
+                </button>
+
+                <div class="user-mini">
+                    <div class="user-avatar" id="avatarUsuario">A</div>
+                    <span id="nombreMini">Administrador</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="dashboard-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Administración de usuarios</h2>
+                    <p>Bloquea o restablece el acceso de las cuentas.</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+
+                <div class="filter-bar">
+
+                    <input
+                        type="search"
+                        id="buscarUsuario"
+                        placeholder="Buscar por nombre, usuario o correo..."
+                        aria-label="Buscar usuario"
+                    >
+
+                    <select id="filtroRol" aria-label="Filtrar por rol">
+                        <option value="todos">Todos los roles</option>
+                        <option value="estudiante">Estudiantes</option>
+                        <option value="instructor">Instructores</option>
+                        <option value="administrador">Administradores</option>
+                    </select>
+
+                    <select id="filtroEstado" aria-label="Filtrar por estado">
+                        <option value="todos">Todos los estados</option>
+                        <option value="activo">Activos</option>
+                        <option value="bloqueado">Bloqueados</option>
+                        <option value="inactivo">Inactivos</option>
+                    </select>
 
-<aside class="sidebar">
+                </div>
 
-<a href="admin.html" class="sidebar-logo">
-√ <span>NUMERA</span>
-</a>
+                <p id="mensajeUsuarios" role="status" aria-live="polite"></p>
 
-<nav class="sidebar-nav">
+                <div class="admin-list" id="listaUsuarios">
+                    <p>Cargando usuarios...</p>
+                </div>
 
-<a href="admin.html" class="sidebar-link">
-<span class="sidebar-icon">⌂</span>
-Inicio
-</a>
+            </div>
+        </section>
 
-<a href="usuarios-admin.html" class="sidebar-link active">
-<span class="sidebar-icon">👥</span>
-Usuarios
-</a>
+    </main>
 
-<a href="cursos-admin.html" class="sidebar-link">
-<span class="sidebar-icon">▣</span>
-Cursos
-</a>
-
-<a href="categorias-admin.html" class="sidebar-link">
-<span class="sidebar-icon">🏷</span>
-Categorías
-</a>
-
-<a href="reportes-admin.html" class="sidebar-link">
-<span class="sidebar-icon">▥</span>
-Reportes
-</a>
-
-<a href="mensajes-admin.html" class="sidebar-link">
-<span class="sidebar-icon">✉</span>
-Soporte / Mensajes
-</a>
-
-</nav>
-
-<div class="sidebar-bottom">
-
-<a href="configuracion-admin.html" class="sidebar-link">
-<span class="sidebar-icon">⚙</span>
-Configuración
-</a>
-
-<a href="#" id="cerrarSesion" class="sidebar-link logout-link">
-<span class="sidebar-icon">↪</span>
-Cerrar sesión
-</a>
-
-</div>
-
-</aside>
-
-
-<main class="dashboard">
-
-<header class="dashboard-header">
-
-<div>
-<p class="dashboard-welcome">Administración</p>
-<h1>Usuarios</h1>
-</div>
-
-<div class="dashboard-actions">
-
-<button class="theme-button" id="themeButton">☾</button>
-
-<div class="user-mini">
-<div class="user-avatar">A</div>
-
-<div>
-<strong>Administrador</strong>
-<small>Administrador</small>
-</div>
-
-</div>
-
-</div>
-
-</header>
-
-
-<div class="page-title">
-
-<h1>Gestionar usuarios</h1>
-
-<p>Consulta y administra las cuentas registradas.</p>
-
-</div>
-
-
-<div class="filter-bar">
-
-<input type="text" placeholder="Buscar usuario...">
-
-<select>
-<option>Todos los roles</option>
-<option>Estudiante</option>
-<option>Instructor</option>
-</select>
-
-<select>
-<option>Todos los estados</option>
-<option>Activo</option>
-<option>Bloqueado</option>
-</select>
-
-<button>Buscar</button>
-
-</div>
-
-
-<div class="admin-list">
-
-<div class="admin-list-item">
-
-<div class="user-avatar">M</div>
-
-<div>
-
-<strong>María López</strong>
-<small>Estudiante · maria@correo.com · Activo</small>
-
-</div>
-
-<div class="admin-list-actions">
-<button>Ver</button>
-<button>Bloquear</button>
-</div>
-
-</div>
-
-
-<div class="admin-list-item">
-
-<div class="user-avatar">J</div>
-
-<div>
-
-<strong>Juan Pérez</strong>
-<small>Instructor · juan@correo.com · Activo</small>
-
-</div>
-
-<div class="admin-list-actions">
-<button>Ver</button>
-<button>Bloquear</button>
-</div>
-
-</div>
-
-
-<div class="admin-list-item">
-
-<div class="user-avatar">L</div>
-
-<div>
-
-<strong>Luis García</strong>
-<small>Estudiante · luis@correo.com · Bloqueado</small>
-
-</div>
-
-<div class="admin-list-actions">
-<button>Ver</button>
-<button>Desbloquear</button>
-</div>
-
-</div>
-
-</div>
-
-</main>
-
-<script src="js/script.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/panel.js"></script>
+    <script src="js/admin.js"></script>
 
 </body>
 </html>

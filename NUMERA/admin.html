@@ -1,571 +1,227 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Administrador | NUMERA</title>
+    <title>Administración | NUMERA</title>
 
     <link rel="stylesheet" href="css/estilos.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 </head>
 
-<body data-rol="administrador"></body>
-
-    <!-- =====================================
-         SIDEBAR ADMIN
-    ====================================== -->
+<body data-rol="administrador">
 
     <aside class="sidebar">
-
-        <a href="admin.html" class="sidebar-logo">
-            √ <span>NUMERA</span>
-        </a>
-
+        <div class="sidebar-logo">
+            <a href="admin.html">√ NUMERA</a>
+        </div>
 
         <nav class="sidebar-nav">
-
             <a href="admin.html" class="sidebar-link active">
                 <span class="sidebar-icon">⌂</span>
-                Inicio
+                <span>Inicio</span>
             </a>
 
             <a href="usuarios-admin.html" class="sidebar-link">
-                <span class="sidebar-icon">👥</span>
-                Usuarios
+                <span class="sidebar-icon">♙</span>
+                <span>Usuarios</span>
             </a>
 
             <a href="cursos-admin.html" class="sidebar-link">
-                <span class="sidebar-icon">▣</span>
-                Cursos
+                <span class="sidebar-icon">▤</span>
+                <span>Cursos</span>
             </a>
 
             <a href="categorias-admin.html" class="sidebar-link">
-                <span class="sidebar-icon">🏷</span>
-                Categorías
+                <span class="sidebar-icon">▦</span>
+                <span>Categorías</span>
             </a>
 
             <a href="reportes-admin.html" class="sidebar-link">
                 <span class="sidebar-icon">▥</span>
-                Reportes
+                <span>Reportes</span>
             </a>
 
             <a href="mensajes-admin.html" class="sidebar-link">
                 <span class="sidebar-icon">✉</span>
-                Soporte / Mensajes
+                <span>Mensajes</span>
             </a>
-
-        </nav>
-
-
-        <div class="sidebar-bottom">
 
             <a href="configuracion-admin.html" class="sidebar-link">
                 <span class="sidebar-icon">⚙</span>
-                Configuración
+                <span>Configuración</span>
             </a>
+        </nav>
 
-            <a href="#" id="cerrarSesion" class="sidebar-link logout-link">
+        <div class="sidebar-bottom">
+            <a href="#" id="cerrarSesion" class="sidebar-link">
                 <span class="sidebar-icon">↪</span>
-                Cerrar sesión
+                <span>Cerrar sesión</span>
             </a>
-
         </div>
-
     </aside>
-
-
-    <!-- =====================================
-         CONTENIDO
-    ====================================== -->
 
     <main class="dashboard">
 
         <header class="dashboard-header">
-
-            <div>
-
-                <p class="dashboard-welcome">
-                    Panel administrativo
-                </p>
-
-                <h1>Hola, <span id="nombreUsuario">Administrador</span> 👋</h1>
-
+            <div class="dashboard-welcome">
+                <p>Panel de administración</p>
+                <h1>¡Hola, <span id="nombreUsuario">Administrador</span>!</h1>
+                <p>Administra NUMERA y consulta la actividad de la plataforma.</p>
             </div>
 
-
             <div class="dashboard-actions">
-
-                <button class="theme-button" id="themeButton">
+                <button type="button" class="theme-button" id="themeButton" aria-label="Cambiar tema">
                     ☾
                 </button>
 
-
                 <div class="user-mini">
-
                     <div class="user-avatar" id="avatarUsuario">A</div>
-
-<div>
-    <strong id="nombreMini">Administrador</strong>
-    <small>Administrador</small>
-</div>
-
+                    <span id="nombreMini">Administrador</span>
                 </div>
-
             </div>
-
         </header>
 
-
-        <!-- =====================================
-             ESTADÍSTICAS
-        ====================================== -->
+        <h2 class="page-title">Resumen general</h2>
 
         <section class="stats-grid">
 
-            <div class="stat-card">
-
-                <span class="stat-icon">
-                    👥
-                </span>
-
+            <article class="stat-card">
+                <div class="stat-icon">♙</div>
                 <div>
-
-                    <small>
-                        Usuarios registrados
-                    </small>
-
-                    <strong>
-                        1,284
-                    </strong>
-
+                    <p>Usuarios registrados</p>
+                    <h3 id="totalUsuarios">—</h3>
                 </div>
+            </article>
 
-            </div>
-
-
-            <div class="stat-card">
-
-                <span class="stat-icon">
-                    ▣
-                </span>
-
+            <article class="stat-card">
+                <div class="stat-icon">▤</div>
                 <div>
-
-                    <small>
-                        Cursos activos
-                    </small>
-
-                    <strong>
-                        76
-                    </strong>
-
+                    <p>Cursos registrados</p>
+                    <h3 id="totalCursos">—</h3>
                 </div>
+            </article>
 
-            </div>
-
-
-            <div class="stat-card">
-
-                <span class="stat-icon">
-                    🏷
-                </span>
-
+            <article class="stat-card">
+                <div class="stat-icon">▦</div>
                 <div>
-
-                    <small>
-                        Categorías
-                    </small>
-
-                    <strong>
-                        12
-                    </strong>
-
+                    <p>Categorías</p>
+                    <h3 id="totalCategorias">—</h3>
                 </div>
+            </article>
 
-            </div>
-
-
-            <div class="stat-card">
-
-                <span class="stat-icon">
-                    ⚠
-                </span>
-
+            <article class="stat-card">
+                <div class="stat-icon">✎</div>
                 <div>
-
-                    <small>
-                        Reportes pendientes
-                    </small>
-
-                    <strong>
-                        7
-                    </strong>
-
+                    <p>Inscripciones</p>
+                    <h3 id="totalInscripciones">—</h3>
                 </div>
-
-            </div>
+            </article>
 
         </section>
 
-
-        <!-- =====================================
-             ADMINISTRACIÓN
-        ====================================== -->
-
         <section class="dashboard-section">
-
             <div class="section-heading">
-
                 <div>
-
-                    <h2>Administración</h2>
-
-                    <p>
-                        Accesos rápidos a las funciones principales.
-                    </p>
-
+                    <h2>Actividad de NUMERA</h2>
+                    <p>Información general de la plataforma.</p>
                 </div>
-
             </div>
 
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon">✓</div>
+                    <div>
+                        <p>Cursos publicados</p>
+                        <h3 id="cursosPublicados">—</h3>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">$</div>
+                    <div>
+                        <p>Ingresos registrados</p>
+                        <h3 id="ingresosAdmin">—</h3>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Accesos administrativos</h2>
+                    <p>Gestiona los elementos principales de la plataforma.</p>
+                </div>
+            </div>
 
             <div class="admin-action-grid">
 
-                <a href="#" class="admin-action-card">
-
-                    <span class="admin-action-icon">
-                        👥
-                    </span>
-
-                    <div>
-
-                        <h3>
-                            Gestionar usuarios
-                        </h3>
-
-                        <p>
-                            Bloquear, desbloquear y administrar cuentas.
-                        </p>
-
-                    </div>
-
-                    <span class="action-arrow">
-                        →
-                    </span>
-
+                <a href="usuarios-admin.html" class="admin-action-card">
+                    <div class="admin-action-icon">♙</div>
+                    <h3>Gestionar usuarios</h3>
+                    <p>Consulta las cuentas y administra su acceso a NUMERA.</p>
+                    <span class="action-arrow">→</span>
                 </a>
 
-
-                <a href="#" class="admin-action-card">
-
-                    <span class="admin-action-icon">
-                        ▣
-                    </span>
-
-                    <div>
-
-                        <h3>
-                            Gestionar cursos
-                        </h3>
-
-                        <p>
-                            Revisar y administrar los cursos publicados.
-                        </p>
-
-                    </div>
-
-                    <span class="action-arrow">
-                        →
-                    </span>
-
+                <a href="categorias-admin.html" class="admin-action-card">
+                    <div class="admin-action-icon">▦</div>
+                    <h3>Gestionar categorías</h3>
+                    <p>Agrega, modifica y cambia el estado de las categorías.</p>
+                    <span class="action-arrow">→</span>
                 </a>
 
-
-                <a href="#" class="admin-action-card">
-
-                    <span class="admin-action-icon">
-                        🏷
-                    </span>
-
-                    <div>
-
-                        <h3>
-                            Categorías
-                        </h3>
-
-                        <p>
-                            Crear, modificar o desactivar categorías.
-                        </p>
-
-                    </div>
-
-                    <span class="action-arrow">
-                        →
-                    </span>
-
+                <a href="cursos-admin.html" class="admin-action-card">
+                    <div class="admin-action-icon">▤</div>
+                    <h3>Gestionar cursos</h3>
+                    <p>Consulta los cursos registrados en la plataforma.</p>
+                    <span class="action-arrow">→</span>
                 </a>
 
-
-                <a href="#" class="admin-action-card">
-
-                    <span class="admin-action-icon">
-                        ⚠
-                    </span>
-
-                    <div>
-
-                        <h3>
-                            Reportes
-                        </h3>
-
-                        <p>
-                            Revisar reportes y comentarios denunciados.
-                        </p>
-
-                    </div>
-
-                    <span class="action-arrow">
-                        →
-                    </span>
-
+                <a href="reportes-admin.html" class="admin-action-card">
+                    <div class="admin-action-icon">▥</div>
+                    <h3>Consultar reportes</h3>
+                    <p>Revisa los reportes y la actividad de NUMERA.</p>
+                    <span class="action-arrow">→</span>
                 </a>
 
             </div>
-
         </section>
 
-
-        <!-- =====================================
-             USUARIOS RECIENTES
-        ====================================== -->
-
         <section class="dashboard-section">
-
             <div class="section-heading">
-
                 <div>
-
                     <h2>Usuarios recientes</h2>
-
-                    <p>
-                        Últimos usuarios registrados en NUMERA.
-                    </p>
-
+                    <p>Últimas cuentas registradas.</p>
                 </div>
 
-                <a href="#">
-                    Ver todos
-                </a>
-
+                <a href="usuarios-admin.html">Ver todos →</a>
             </div>
-
 
             <div class="user-table">
-
                 <div class="user-table-header">
-
-                    <span>
-                        Usuario
-                    </span>
-
-                    <span>
-                        Tipo
-                    </span>
-
-                    <span>
-                        Estado
-                    </span>
-
-                    <span>
-                        Registro
-                    </span>
-
+                    <span>Usuario</span>
+                    <span>Correo</span>
+                    <span>Rol</span>
+                    <span>Estado</span>
                 </div>
 
-
-                <div class="user-table-row">
-
-                    <div class="table-user">
-
-                        <div class="user-avatar">
-                            M
-                        </div>
-
-                        <strong>
-                            María López
-                        </strong>
-
-                    </div>
-
-                    <span>
-                        Estudiante
-                    </span>
-
-                    <span class="status active-status">
-                        Activo
-                    </span>
-
-                    <span>
-                        17/09/2026
-                    </span>
-
+                <div id="usuariosRecientes">
+                    <p>Cargando usuarios...</p>
                 </div>
-
-
-                <div class="user-table-row">
-
-                    <div class="table-user">
-
-                        <div class="user-avatar">
-                            J
-                        </div>
-
-                        <strong>
-                            Juan Pérez
-                        </strong>
-
-                    </div>
-
-                    <span>
-                        Instructor
-                    </span>
-
-                    <span class="status active-status">
-                        Activo
-                    </span>
-
-                    <span>
-                        16/09/2026
-                    </span>
-
-                </div>
-
-
-                <div class="user-table-row">
-
-                    <div class="table-user">
-
-                        <div class="user-avatar">
-                            L
-                        </div>
-
-                        <strong>
-                            Luis García
-                        </strong>
-
-                    </div>
-
-                    <span>
-                        Estudiante
-                    </span>
-
-                    <span class="status blocked-status">
-                        Bloqueado
-                    </span>
-
-                    <span>
-                        15/09/2026
-                    </span>
-
-                </div>
-
             </div>
-
-        </section>
-
-
-        <!-- =====================================
-             REPORTES
-        ====================================== -->
-
-        <section class="dashboard-section">
-
-            <div class="section-heading">
-
-                <div>
-
-                    <h2>Reportes pendientes</h2>
-
-                    <p>
-                        Requieren revisión administrativa.
-                    </p>
-
-                </div>
-
-                <a href="#">
-                    Ver reportes
-                </a>
-
-            </div>
-
-
-            <div class="report-list">
-
-                <div class="report-item">
-
-                    <span class="report-icon">
-                        ⚠
-                    </span>
-
-                    <div>
-
-                        <strong>
-                            Comentario reportado
-                        </strong>
-
-                        <p>
-                            Curso: Álgebra desde cero
-                        </p>
-
-                    </div>
-
-                    <button>
-                        Revisar
-                    </button>
-
-                </div>
-
-
-                <div class="report-item">
-
-                    <span class="report-icon">
-                        ⚠
-                    </span>
-
-                    <div>
-
-                        <strong>
-                            Curso reportado
-                        </strong>
-
-                        <p>
-                            Curso: Matemáticas avanzadas
-                        </p>
-
-                    </div>
-
-                    <button>
-                        Revisar
-                    </button>
-
-                </div>
-
-            </div>
-
         </section>
 
     </main>
 
-
     <script src="js/script.js"></script>
     <script src="js/panel.js"></script>
+    <script src="js/admin.js"></script>
 
 </body>
 </html>
